@@ -726,6 +726,13 @@
                    kind:'arc',url:e.url||'',note:''});
     });
   }
+  function addPi(){
+    piSessions(12).forEach(function(s){
+      var dup=EVENTS.some(function(e){return e.date===s.iso&&e.title==='Perfectly Imperfect Arts';});
+      if(!dup) EVENTS.push({date:s.iso,title:'Perfectly Imperfect Arts',time:'3:00 PM Central',place:'On Zoom',
+                            kind:'sip',url:'/perfectly-imperfect/#reg',note:''});
+    });
+  }
   function sortAndRender(){
     EVENTS.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
     render();
@@ -734,11 +741,40 @@
   var pad=function(n){return(n<10?'0':'')+n;};
   var ds=today.getFullYear()+'-'+pad(today.getMonth()+1)+'-'+pad(today.getDate());
 
+  /* Perfectly Imperfect Arts meets on Zoom the third Saturday of every month,
+     3:00 to 4:00 PM Central. piSessions(n) returns the next n sessions that
+     have not ended yet, so the page and calendar move to the next month on
+     their own once a session is over. */
+  function piSessions(n, now) {
+    now = now || new Date();
+    var ym = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: 'numeric' }).formatToParts(now);
+    var y = Number(ym.filter(function (p) { return p.type === 'year'; })[0].value);
+    var m = Number(ym.filter(function (p) { return p.type === 'month'; })[0].value) - 1;
+    var out = [];
+    for (var i = 0; out.length < (n || 1) && i < 36; i++) {
+      var yy = y + Math.floor((m + i) / 12), mm = (m + i) % 12;
+      var firstDow = new Date(Date.UTC(yy, mm, 1)).getUTCDay();
+      var day = 1 + ((6 - firstDow + 7) % 7) + 14;
+      var end = Date.UTC(yy, mm, day, 22);
+      var h = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', hourCycle: 'h23' }).format(new Date(end)));
+      if (h === 17) end -= 3600000;
+      if (now.getTime() < end) {
+        var noon = new Date(Date.UTC(yy, mm, day, 12));
+        out.push({
+          iso: yy + '-' + (mm < 9 ? '0' : '') + (mm + 1) + '-' + (day < 10 ? '0' : '') + day,
+          label: new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' }).format(noon)
+        });
+      }
+    }
+    return out;
+  }
+
   fetch('/events/events.json',{cache:'no-cache'})
     .then(function(r){return r.json();})
     .then(function(j){addOurs(j);})
     .catch(function(){})
     .then(function(){
+      try{addPi();}catch(e){}
       sortAndRender();
       return fetch('https://www.thearcofil.org/wp-json/tribe/events/v1/events?per_page=50&start_date='+ds,
                    {headers:{'Accept':'application/json'}})
