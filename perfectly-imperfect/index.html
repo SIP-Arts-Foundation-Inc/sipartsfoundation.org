@@ -270,9 +270,9 @@ a { color: var(--teal-dk); }
 
   <h2>When we meet</h2>
   <div class="when">
-    <span class="date" id="whenDate">Once a month, on Zoom</span>
+    <span class="date" id="whenDate">Third Saturday of every month, on Zoom</span>
     <span class="meta" id="whenTimes">3:00 PM Central, about an hour.</span>
-    <span class="meta" id="whenNote">Next session: Saturday, November 21. Register below and your confirmation email will have the Zoom link.</span>
+    <span class="meta" id="whenNote">Next session: the third Saturday of the month. Register below and your confirmation email will have the Zoom link.</span>
   </div>
 
   <h2>Register</h2>
@@ -321,7 +321,7 @@ a { color: var(--teal-dk); }
 
   <div class="done" id="done" hidden>
     <h3>You're on the list</h3>
-    <p>Check your email for your confirmation. It has the Zoom link for Saturday, November 21, at 3:00 PM Central.</p>
+    <p id="doneNote">Check your email for your confirmation. It has the Zoom link for the next session, the third Saturday of the month at 3:00 PM Central.</p>
     <p class="note">Nothing arrived? Write to <a href="mailto:info@sipartsfoundation.org">info@sipartsfoundation.org</a> and we'll sort it out.</p>
   </div>
 
@@ -349,48 +349,42 @@ a { color: var(--teal-dk); }
 <script src="/assets/zip-county.js"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
-/* Evergreen by design. This page states that the group meets monthly and sends
-   people to register for the date. Dates are announced by email, not here, so
-   this page never goes stale and never needs editing.
-   SESSIONS stays empty on purpose. */
-var SESSIONS = [];
+/* Perfectly Imperfect Arts meets on Zoom the third Saturday of every month,
+   3:00 to 4:00 PM Central. piSessions(n) returns the next n sessions that
+   have not ended yet, so the page and calendar move to the next month on
+   their own once a session is over. */
+function piSessions(n, now) {
+  now = now || new Date();
+  var ym = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: 'numeric' }).formatToParts(now);
+  var y = Number(ym.filter(function (p) { return p.type === 'year'; })[0].value);
+  var m = Number(ym.filter(function (p) { return p.type === 'month'; })[0].value) - 1;
+  var out = [];
+  for (var i = 0; out.length < (n || 1) && i < 36; i++) {
+    var yy = y + Math.floor((m + i) / 12), mm = (m + i) % 12;
+    var firstDow = new Date(Date.UTC(yy, mm, 1)).getUTCDay();
+    var day = 1 + ((6 - firstDow + 7) % 7) + 14;
+    var end = Date.UTC(yy, mm, day, 22);
+    var h = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', hourCycle: 'h23' }).format(new Date(end)));
+    if (h === 17) end -= 3600000;
+    if (now.getTime() < end) {
+      var noon = new Date(Date.UTC(yy, mm, day, 12));
+      out.push({
+        iso: yy + '-' + (mm < 9 ? '0' : '') + (mm + 1) + '-' + (day < 10 ? '0' : '') + day,
+        label: new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' }).format(noon)
+      });
+    }
+  }
+  return out;
+}
 
 (function () {
-  var zones = [
-    { tz: 'America/Chicago', label: 'Central' },
-    { tz: 'America/Los_Angeles', label: 'Pacific' },
-    { tz: 'America/New_York', label: 'Eastern' }
-  ];
-  function timeIn(d, tz) {
-    return new Intl.DateTimeFormat('en-US', {
-      timeZone: tz, hour: 'numeric', minute: '2-digit'
-    }).format(d);
-  }
-  function dateIn(d, tz) {
-    return new Intl.DateTimeFormat('en-US', {
-      timeZone: tz, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
-    }).format(d);
-  }
   try {
-    var now = Date.now();
-    var next = SESSIONS
-      .map(function (s) { return new Date(s); })
-      .filter(function (d) { return !isNaN(d) && d.getTime() > now; })
-      .sort(function (a, b) { return a - b; })[0];
-
-    var elDate = document.getElementById('whenDate');
-    var elTimes = document.getElementById('whenTimes');
-    var elNote = document.getElementById('whenNote');
-
-    if (next) {
-      elDate.textContent = dateIn(next, 'America/Chicago');
-      elTimes.innerHTML = zones.map(function (z) {
-        return timeIn(next, z.tz) + ' ' + z.label;
-      }).join(' &middot; ');
-      elNote.textContent = 'About an hour, on Zoom. Monthly after that. We email the link before each session.';
-      var b = document.getElementById('submit');
-      if (b) b.textContent = 'Save my spot';
-    }
+    var next = piSessions(1)[0];
+    if (!next) return;
+    document.getElementById('whenNote').textContent =
+      'Next session: ' + next.label + '. Register below and your confirmation email will have the Zoom link.';
+    document.getElementById('doneNote').textContent =
+      'Check your email for your confirmation. It has the Zoom link for ' + next.label + ', at 3:00 PM Central.';
   } catch (e) { /* leave the written copy in place */ }
 })();
 
