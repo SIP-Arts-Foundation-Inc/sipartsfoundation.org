@@ -1285,3 +1285,7 @@ footer img[alt*="Affiliate of The Arc"],
    ===================================================================== */
 .hero-photo-wrap{aspect-ratio:auto !important}
 .hero-photo{object-fit:contain !important;width:100%;height:auto}
+
+/* Dec 14, 2026: white text on the dark purple page banner and on the pink nav Donate button */
+.page-hero h1,.page-hero p{color:#fff}
+.nav-links > li > a.nav-cta,.nav-actions a.nav-cta,.nav-cta:hover{color:#fff}
