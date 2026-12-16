@@ -686,10 +686,17 @@
     document.getElementById('sc-mdl').innerHTML=dl;
     var n=document.getElementById('sc-mnote'); n.hidden=!e.note; n.textContent=e.note||'';
     var b=document.getElementById('sc-mbtn');
+    b.onclick=null;
     if(e.url){
       b.hidden=false; b.href=e.url;
       b.textContent=e.kind==='arc'?'Details on The Arc ↗':'Register →';
       if(e.kind==='arc'){b.target='_blank';b.rel='noopener';}else{b.removeAttribute('target');}
+    } else if(window.SIPFindRegOption && window.SIPFindRegOption(e.date,e.title)){
+      var opt=window.SIPFindRegOption(e.date,e.title);
+      b.hidden=false; b.removeAttribute('target');
+      b.href='?event='+encodeURIComponent(opt.value)+'#register';
+      b.textContent='Register →';
+      b.onclick=function(ev){ev.preventDefault();closeEvent();window.SIPSelectEvent(opt.value);};
     } else b.hidden=true;
     document.getElementById('sc-scrim').classList.add('open');
     document.getElementById('sc-close').focus();
@@ -936,7 +943,7 @@
         <h3>We Rock the Spectrum — Edwardsville</h3>
         <p>An inclusive kids' gym designed for children of all abilities, offering sensory-safe equipment, open play, and family-friendly events in Edwardsville.</p>
         <p class="partner-note">Hosted by We Rock the Spectrum. Visit their page for hours and programs.</p>
-        <a class="btn btn-outline" href="https://www.facebook.com/people/Southern-Illinois-Pathways" target="_blank" rel="noopener">Visit We Rock the Spectrum</a>
+        <a class="btn btn-outline" href="https://www.facebook.com/WRTSEville" target="_blank" rel="noopener">Visit We Rock the Spectrum</a>
       </div>
     </div>
 
@@ -1059,11 +1066,36 @@ function loadEventOptions() {
         opt.value = ev.id;
         opt.textContent = (d ? MONTHS[d.getMonth()] + ' ' + d.getDate() + ' \u2014 ' : '')
           + ev.name + (ev.location ? ' (' + ev.location + ')' : '');
+        opt.setAttribute('data-date', String(ev.date).slice(0, 10));
+        opt.setAttribute('data-name', String(ev.name || '').toLowerCase());
         select.appendChild(opt);
       });
+      var want = new URLSearchParams(location.search).get('event');
+      if (want) window.SIPSelectEvent(want);
     })
     .catch(function () {});
 }
+
+/* Find the registration option for a calendar event (same date, same name). */
+window.SIPFindRegOption = function (date, title) {
+  var select = document.getElementById('f-event');
+  if (!select) return null;
+  var t = String(title || '').toLowerCase();
+  var opts = [].slice.call(select.options).filter(function (o) {
+    return o.value && o.getAttribute('data-date') === date;
+  });
+  return opts.filter(function (o) { return o.getAttribute('data-name') === t; })[0] || opts[0] || null;
+};
+
+/* Pick an event in the form and bring the form into view. */
+window.SIPSelectEvent = function (id) {
+  var select = document.getElementById('f-event');
+  if (!select || !select.querySelector('option[value="' + id + '"]')) return;
+  select.value = id;
+  var reg = document.getElementById('register');
+  if (reg) reg.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(function () { var f = document.getElementById('f-name'); if (f) f.focus({ preventScroll: true }); }, 600);
+};
 
 function submitRegistration() {
   var status = document.getElementById('f-status');
