@@ -46,6 +46,15 @@
  },
  {
   "d": "2027-01-16",
+  "t": "Perfectly Imperfect Arts: Show and Tell on Zoom",
+  "tm": "3:00 to 4:00 PM Central",
+  "p": "Zoom",
+  "k": "sip",
+  "u": "/perfectly-imperfect/",
+  "n": "Third Saturday of every month. Free. Register on the Perfectly Imperfect page to get the Zoom link."
+ },
+ {
+  "d": "2027-01-16",
   "t": "Unmasking work session",
   "tm": "12:00 to 3:00 PM",
   "p": "424 Lebanon Ave, Belleville",
@@ -68,8 +77,8 @@
   "tm": "5:00 to 7:00 PM",
   "p": "We Rock the Spectrum, 1015 Century Dr, Edwardsville",
   "k": "sip",
-  "u": "/uploads/flyers/2027-01-19-pathways-circle.png",
-  "n": "Moms meet with Shauna, dads meet with Chris. $10 per child, paid to We Rock. Register below."
+  "u": "/events/#register",
+  "n": "Third Tuesday of every month. Moms meet with Shauna, dads meet with Chris. $10 per child, paid to We Rock. Register below."
  },
  {
   "d": "2027-01-23",
@@ -109,12 +118,12 @@
  },
  {
   "d": "2027-02-16",
-  "t": "We Rock the Spectrum parent group",
+  "t": "Pathways Circle parent night at We Rock the Spectrum",
   "tm": "5:00 to 7:00 PM",
-  "p": "1015 Century Dr, Edwardsville",
-  "k": "partner",
-  "u": "",
-  "n": ""
+  "p": "We Rock the Spectrum, 1015 Century Dr, Edwardsville",
+  "k": "sip",
+  "u": "/events/#register",
+  "n": "Third Tuesday of every month. Moms meet with Shauna, dads meet with Chris. $10 per child, paid to We Rock. Register below."
  },
  {
   "d": "2027-02-20",
@@ -124,6 +133,15 @@
   "k": "sip",
   "u": "/ambassador/",
   "n": "Session 5"
+ },
+ {
+  "d": "2027-02-20",
+  "t": "Perfectly Imperfect Arts: Show and Tell on Zoom",
+  "tm": "3:00 to 4:00 PM Central",
+  "p": "Zoom",
+  "k": "sip",
+  "u": "/perfectly-imperfect/",
+  "n": "Third Saturday of every month. Free. Register on the Perfectly Imperfect page to get the Zoom link."
  },
  {
   "d": "2027-02-27",
@@ -163,12 +181,12 @@
  },
  {
   "d": "2027-03-16",
-  "t": "We Rock the Spectrum parent group",
+  "t": "Pathways Circle parent night at We Rock the Spectrum",
   "tm": "5:00 to 7:00 PM",
-  "p": "1015 Century Dr, Edwardsville",
-  "k": "partner",
-  "u": "",
-  "n": ""
+  "p": "We Rock the Spectrum, 1015 Century Dr, Edwardsville",
+  "k": "sip",
+  "u": "/events/#register",
+  "n": "Third Tuesday of every month. Moms meet with Shauna, dads meet with Chris. $10 per child, paid to We Rock. Register below."
  },
  {
   "d": "2027-03-20",
@@ -178,6 +196,15 @@
   "k": "sip",
   "u": "",
   "n": "Studio closed"
+ },
+ {
+  "d": "2027-03-20",
+  "t": "Perfectly Imperfect Arts: Show and Tell on Zoom",
+  "tm": "3:00 to 4:00 PM Central",
+  "p": "Zoom",
+  "k": "sip",
+  "u": "/perfectly-imperfect/",
+  "n": "Third Saturday of every month. Free. Register on the Perfectly Imperfect page to get the Zoom link."
  },
  {
   "d": "2027-03-27",
@@ -207,12 +234,57 @@
   "n": "Free and open to everyone"
  },
  {
+  "d": "2027-04-17",
+  "t": "Perfectly Imperfect Arts: Show and Tell on Zoom",
+  "tm": "3:00 to 4:00 PM Central",
+  "p": "Zoom",
+  "k": "sip",
+  "u": "/perfectly-imperfect/",
+  "n": "Third Saturday of every month. Free. Register on the Perfectly Imperfect page to get the Zoom link."
+ },
+ {
   "d": "2027-04-20",
-  "t": "We Rock the Spectrum parent group",
+  "t": "Pathways Circle parent night at We Rock the Spectrum",
   "tm": "5:00 to 7:00 PM",
-  "p": "1015 Century Dr, Edwardsville",
-  "k": "partner",
-  "u": "",
-  "n": ""
+  "p": "We Rock the Spectrum, 1015 Century Dr, Edwardsville",
+  "k": "sip",
+  "u": "/events/#register",
+  "n": "Third Tuesday of every month. Moms meet with Shauna, dads meet with Chris. $10 per child, paid to We Rock. Register below."
+ },
+ {
+  "d": "2027-05-15",
+  "t": "Perfectly Imperfect Arts: Show and Tell on Zoom",
+  "tm": "3:00 to 4:00 PM Central",
+  "p": "Zoom",
+  "k": "sip",
+  "u": "/perfectly-imperfect/",
+  "n": "Third Saturday of every month. Free. Register on the Perfectly Imperfect page to get the Zoom link."
+ },
+ {
+  "d": "2027-05-18",
+  "t": "Pathways Circle parent night at We Rock the Spectrum",
+  "tm": "5:00 to 7:00 PM",
+  "p": "We Rock the Spectrum, 1015 Century Dr, Edwardsville",
+  "k": "sip",
+  "u": "/events/#register",
+  "n": "Third Tuesday of every month. Moms meet with Shauna, dads meet with Chris. $10 per child, paid to We Rock. Register below."
+ },
+ {
+  "d": "2027-06-15",
+  "t": "Pathways Circle parent night at We Rock the Spectrum",
+  "tm": "5:00 to 7:00 PM",
+  "p": "We Rock the Spectrum, 1015 Century Dr, Edwardsville",
+  "k": "sip",
+  "u": "/events/#register",
+  "n": "Third Tuesday of every month. Moms meet with Shauna, dads meet with Chris. $10 per child, paid to We Rock. Register below."
+ },
+ {
+  "d": "2027-06-19",
+  "t": "Perfectly Imperfect Arts: Show and Tell on Zoom",
+  "tm": "3:00 to 4:00 PM Central",
+  "p": "Zoom",
+  "k": "sip",
+  "u": "/perfectly-imperfect/",
+  "n": "Third Saturday of every month. Free. Register on the Perfectly Imperfect page to get the Zoom link."
  }
 ]
