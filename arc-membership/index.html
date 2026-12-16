@@ -64,6 +64,16 @@
 .aj-done p{font-size:1rem;line-height:1.6;color:#4C5C74;margin:0 0 .6rem;}
 .aj-q{font-size:1rem;line-height:1.6;color:#4C5C74;margin:0 0 1.1rem;}
 .aj-q b{color:#14243D;}
+.aj-event{background:#fff;border-bottom:1px solid #E6DECB;}
+.aj-evcard{background:#FAF6EC;border:1px solid #E6DECB;border-left:5px solid #0E9AA7;border-radius:18px;padding:1.5rem 1.6rem;}
+.aj-evcard h2{margin-bottom:.3rem;}
+.aj-evwhen{font-size:1.02rem;font-weight:700;color:#0A7C87;margin:0 0 1.1rem;}
+.aj-evform{display:flex;flex-wrap:wrap;gap:.7rem;align-items:flex-end;margin:.6rem 0 0;}
+.aj-evform .aj-field{flex:1 1 260px;}
+.aj-evform .cf-turnstile{flex-basis:100%;margin:.6rem 0 .2rem;}
+.aj-evok{font-size:1.05rem;line-height:1.55;color:#0B2C5C;font-weight:700;margin:.9rem 0 0;}
+.aj-evok:empty{display:none;}
+.aj-link{background:none;border:0;padding:0;color:#0A7C87;font:inherit;font-size:.9rem;text-decoration:underline;cursor:pointer;}
 @media(max-width:640px){.aj-grid{grid-template-columns:1fr;}.aj-hero{padding:2.4rem 0 2.2rem;}.aj-sec{padding:2.4rem 0;}.aj-form{padding:1.3rem 1.1rem;}.aj-btn{width:100%;justify-content:center;}}
 </style>
 </head>
@@ -168,6 +178,36 @@
     <h1>Your free Arc of Illinois membership</h1>
     <p class="aj-lede">Southern Illinois Pathways is an organizational affiliate of The Arc of Illinois, and that membership extends to you. Families connected to us can claim a complimentary Arc of Illinois membership at no cost, with advocacy updates, webinars, family guides, and statewide events where you can meet other families and self advocates.</p>
     <p class="aj-lede">Two steps, about five minutes.</p>
+  </div>
+</section>
+
+<section class="aj-sec aj-event" id="register-event" hidden>
+  <div class="aj-wrap">
+    <span class="aj-step">Register for an event</span>
+    <div class="aj-evcard">
+      <h2 id="ev-title"></h2>
+      <p class="aj-evwhen" id="ev-when"></p>
+
+      <div id="ev-known" hidden>
+        <p class="aj-sub" style="margin-bottom:1rem;">Hi <b id="ev-first"></b>, you are already signed up with us, so this is one tap.</p>
+        <button type="button" class="aj-btn aj-btn-teal" id="ev-go">Count me in <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <p style="margin:.9rem 0 0;"><button type="button" class="aj-link" id="ev-notme">Not <span id="ev-first2"></span>?</button></p>
+      </div>
+
+      <div id="ev-unknown" hidden>
+        <p class="aj-sub" style="margin-bottom:.4rem;"><b>Signed up with us before?</b> Enter your email and we will send you a link that registers you in one tap. You will not need to fill anything out again.</p>
+        <form class="aj-evform" id="ev-email-form" novalidate>
+          <div class="aj-field"><label for="ev-email">Email</label><input type="email" id="ev-email" autocomplete="email" required></div>
+          <div class="aj-honeypot" aria-hidden="true"><label for="ev-website">Leave this blank</label><input type="text" id="ev-website" tabindex="-1" autocomplete="off"></div>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAFG1zN5i_gHrCd7s" data-size="auto"></div>
+          <button type="submit" class="aj-btn aj-btn-navy" id="ev-send">Email me my link</button>
+        </form>
+        <p class="aj-sub" style="margin:1.2rem 0 0;"><b>New here?</b> <a href="#step-two">Fill out the short form below</a> and you will be registered for this event at the same time. You only do this once.</p>
+      </div>
+
+      <p class="aj-evok" id="ev-ok" role="status"></p>
+      <p class="aj-status" id="ev-status" role="status"></p>
+    </div>
   </div>
 </section>
 
@@ -441,7 +481,8 @@
       utm_medium: qs.get('utm_medium') || qs.get('m') || 'form',
       utm_campaign: qs.get('utm_campaign') || qs.get('c') || 'arc-membership',
       event: tags.join(' + '),
-      page: 'arc-membership'
+      page: 'arc-membership',
+      rsvp: window.SIPEvent || null
     };
 
     btn.disabled = true;
@@ -456,6 +497,12 @@
     }).then(function (res) {
       if (res && res.ok) {
         form.hidden = true;
+        if (window.SIPEvent && res.registered) {
+          done.querySelector('h3').textContent = 'You are in, and you are registered.';
+          done.querySelector('p').textContent = 'We emailed your confirmation for ' + window.SIPEvent.title + '. Next time, registering for an event is one tap.';
+          var ok = document.getElementById('ev-ok');
+          if (ok) { ok.textContent = 'You are registered. Your confirmation is in your email.'; document.getElementById('ev-unknown').hidden = true; }
+        }
         done.hidden = false;
         done.scrollIntoView({ block: 'nearest' });
         return;
@@ -481,5 +528,102 @@
 })();
 </script>
 
+<script>
+/* Links like /arc-membership/?group=neurodivergent-parent-group#step-two
+   open the form with that family group already checked. */
+(function () {
+  var want = new URLSearchParams(location.search).get('group');
+  if (!want) return;
+  want.split(',').forEach(function (g) {
+    var box = document.querySelector('input[name="groups"][value="' + g.trim().replace(/"/g, '') + '"]');
+    if (box) box.checked = true;
+  });
+})();
+
+/* Links like /arc-membership/?event=2027-01-19-we-rock-the-spectrum-parent-group
+   register a family for a partner event. Families who already signed up are
+   remembered on this device (one cookie) and register in one tap. On a new
+   device they type only their email and get a one-tap link by email. */
+(function () {
+  var qs = new URLSearchParams(location.search);
+  var key = qs.get('event');
+  var sec = document.getElementById('register-event');
+  if (qs.get('link') === 'expired') {
+    var st = document.getElementById('ajStatus');
+    if (st) st.textContent = 'That link has expired. Fill out the form below, or go back to the event and ask for a new link.';
+  }
+  if (!key || !sec || !/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/.test(key)) return;
+  var $ = function (id) { return document.getElementById(id); };
+  function slugOf(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+  function say(m) { $('ev-status').textContent = m || ''; }
+  function done(m) { $('ev-ok').textContent = m; $('ev-known').hidden = true; $('ev-unknown').hidden = true; say(''); }
+  var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  fetch('/events/events.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (list) {
+    var e = (list || []).filter(function (x) { return x.d + '-' + slugOf(x.t) === key; })[0];
+    if (!e) return;
+    var d = new Date(Number(e.d.slice(0, 4)), Number(e.d.slice(5, 7)) - 1, Number(e.d.slice(8, 10)));
+    window.SIPEvent = { key: key, title: e.t, time: e.tm || '', place: e.p || '' };
+    $('ev-title').textContent = e.t;
+    $('ev-when').textContent = [DAYS[d.getDay()] + ', ' + MON[d.getMonth()] + ' ' + d.getDate(), e.tm, e.p].filter(Boolean).join(' · ');
+    if (/we rock the spectrum/i.test(e.t)) {
+      var box = document.querySelector('input[name="groups"][value="neurodivergent-parent-group"]');
+      if (box) box.checked = true;
+    }
+    sec.hidden = false;
+    if (location.hash === '#register-event') sec.scrollIntoView({ block: 'start' });
+    return fetch('/api/outreach/me', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); });
+  }).then(function (me) {
+    if (!window.SIPEvent) return;
+    if (me && me.known) {
+      $('ev-first').textContent = me.first || 'there';
+      $('ev-first2').textContent = me.first || 'you';
+      $('ev-known').hidden = false;
+    } else {
+      $('ev-unknown').hidden = false;
+    }
+  }).catch(function () { if (window.SIPEvent) $('ev-unknown').hidden = false; });
+
+  $('ev-go').addEventListener('click', function () {
+    var b = this; b.disabled = true; say('');
+    fetch('/api/outreach/rsvp', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rsvp: window.SIPEvent }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res && res.ok) return done(res.already ? 'You are already registered for this one. See you there.' : 'You are registered. Your confirmation is in your email.');
+        b.disabled = false;
+        if (res && res.error === 'unknown') { $('ev-known').hidden = true; $('ev-unknown').hidden = false; return; }
+        say('Something went wrong. Please try again, or call or text 618-823-2423.');
+      }).catch(function () { b.disabled = false; say('We could not reach the server. Please try again.'); });
+  });
+
+  $('ev-notme').addEventListener('click', function () {
+    fetch('/api/outreach/forget', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+      .finally(function () { $('ev-known').hidden = true; $('ev-unknown').hidden = false; });
+  });
+
+  $('ev-email-form').addEventListener('submit', function (ev) {
+    ev.preventDefault(); say('');
+    var f = this, email = $('ev-email').value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('Please check your email address.'); return; }
+    var t = f.querySelector('[name="cf-turnstile-response"]');
+    if (!t || !t.value) { say('Please complete the security check, then try again.'); return; }
+    var b = $('ev-send'); b.disabled = true; b.textContent = 'Sending...';
+    fetch('/api/outreach/rsvp-email', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, rsvp: window.SIPEvent, website: $('ev-website').value, turnstile: t.value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        b.disabled = false; b.textContent = 'Email me my link';
+        if (res && res.ok) {
+          $('ev-ok').textContent = 'Check your email. If you have signed up with us before, your one-tap link is on its way. Nothing there in a few minutes? You may be new here, so use the short form below.';
+          f.hidden = true; return;
+        }
+        if (window.turnstile) { try { window.turnstile.reset(f.querySelector('.cf-turnstile')); } catch (x) {} }
+        say(res && res.error === 'verification' ? 'The security check did not go through. Please try again.' : 'Something went wrong. Please try again.');
+      }).catch(function () { b.disabled = false; b.textContent = 'Email me my link'; say('We could not reach the server. Please try again.'); });
+  });
+})();
+</script>
 </body>
 </html>
