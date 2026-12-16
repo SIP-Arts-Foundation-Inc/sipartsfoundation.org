@@ -78,6 +78,18 @@ collections:
           - { name: 'pull', label: 'Highlighted sentence', widget: 'text' }
           - { name: 'body', label: 'About these sessions', widget: 'markdown' }
 
+      - name: 'psa-meetups'
+        label: 'PSA Volunteer Club meetup times (psa.sipaf.org/meetups)'
+        file: 'content/psa-meetups.md'
+        fields:
+          - { name: 'title', label: 'Page title', widget: 'string' }
+          - { name: 'intro', label: 'Opening paragraph', widget: 'text' }
+          - { name: 'meetup_1', label: 'Meetup 1: day and time', widget: 'string' }
+          - { name: 'meetup_2', label: 'Meetup 2: day and time (leave blank if none)', widget: 'string', required: false }
+          - { name: 'meetup_3', label: 'Meetup 3: day and time (leave blank if none)', widget: 'string', required: false }
+          - { name: 'rsvp_url', label: 'RSVP link (Meetup group)', widget: 'string' }
+          - { name: 'note', label: 'Note under the times', widget: 'text', required: false }
+
   - name: 'pages'
     label: 'Other pages'
     label_singular: 'page'
