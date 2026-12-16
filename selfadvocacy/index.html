@@ -207,6 +207,18 @@ h3{font-size:18px;line-height:1.2}
   font-family:var(--font-mono);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .plate__b span:last-child{color:var(--red-text)}
 .foot{padding:var(--s6) 0;font-size:13.5px;color:var(--ink-muted)}
+.regform{margin-top:var(--s5);background:var(--page);border:3px solid var(--ink);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4)}
+.regform fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5)}
+.regform legend,.regform .fld>label{font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;display:block}
+.regform input:not([type=radio]):not([type=checkbox]),.regform textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:3px solid var(--ink);border-radius:0;background:#fff;color:var(--ink)}
+.regform .opt{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.regform .opt input{width:22px;height:22px;flex:none;accent-color:var(--red);margin-top:2px}
+.regform .hint{display:block;font-size:13px;color:var(--ink-muted);margin-top:4px}
+.regform .row2{display:grid;gap:var(--s4);grid-template-columns:1fr}
+@media(min-width:620px){.regform .row2{grid-template-columns:2fr 1fr}}
+.regform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.regmsg{border:3px solid var(--ink);border-left-width:12px;padding:12px 14px;background:#fff;font-weight:600}
+.regmsg.bad{border-color:var(--red-text);color:var(--red-text)}
 .note{font-size:13px;color:var(--ink-muted)}
 @media (prefers-reduced-motion:reduce){
   .motion-on .lamp,.motion-on .crawl__t,.motion-on .wipe.go{animation:none}
@@ -348,7 +360,7 @@ h3{font-size:18px;line-height:1.2}
           <li>You submit on your own schedule.</li>
           <li>Everything you earn belongs to you and follows you if you later join a club.</li>
         </ul>
-        <div class="btnrow"><button class="btn btn--ink" type="button">Register as an individual</button></div>
+        <div class="btnrow"><button class="btn btn--ink" type="button" data-join="individual">Register as an individual</button></div>
       </div>
     </div>
     <div class="join join--red">
@@ -364,11 +376,38 @@ h3{font-size:18px;line-height:1.2}
           <li>One member is the club leader and primary contact.</li>
           <li>Every member still keeps their own individual record inside the club.</li>
         </ul>
-        <div class="btnrow"><button class="btn btn--ink" type="button">Start a club</button></div>
+        <div class="btnrow"><button class="btn btn--ink" type="button" data-join="club">Start a club</button></div>
       </div>
     </div>
   </div>
-  <p class="note">Registration opens with the national launch. Program rules, eligibility and consent requirements are being finalised and approved before any member is enrolled.</p>
+  <p class="note">Free and open in all 50 states. Teens 13 to 17 join with a parent or guardian's permission. Adults 18 to 99 join on their own. Adults can also join the <a href="https://www.meetup.com/psa-volunteer-advocates/">PSA Volunteer Club</a> online meetups.</p>
+  <form class="regform" id="regform" hidden novalidate>
+    <h3 id="regTitle" style="font-size:24px;margin:0">Register as an individual</h3>
+    <input type="hidden" name="member_type" id="r-type" value="individual">
+    <div class="hp" aria-hidden="true"><label for="r-web">Leave this blank</label><input id="r-web" name="website" tabindex="-1" autocomplete="off"></div>
+    <fieldset>
+      <legend>How old are you?</legend>
+      <label class="opt"><input type="radio" name="age_group" value="13-17"> 13 to 17</label>
+      <label class="opt"><input type="radio" name="age_group" value="18-99"> 18 to 99</label>
+    </fieldset>
+    <div class="fld"><label for="r-name">Your name</label><input id="r-name" name="legal_name" autocomplete="name" required></div>
+    <div class="fld"><label for="r-email">Your email</label><input id="r-email" name="email" type="email" autocomplete="email" required></div>
+    <div class="fld"><label for="r-psa" id="r-psaL">Your PSA name</label><input id="r-psa" name="psa_name" maxlength="40" required aria-describedby="r-psaH"><span class="hint" id="r-psaH">The name on your official logo. Keep it positive and school-appropriate. We review every name.</span></div>
+    <div class="row2">
+      <div class="fld"><label for="r-city">City</label><input id="r-city" name="city" autocomplete="address-level2"></div>
+      <div class="fld"><label for="r-state">State</label><input id="r-state" name="state" autocomplete="address-level1"></div>
+    </div>
+    <div class="fld"><label for="r-ig">Instagram handle (optional)</label><input id="r-ig" name="instagram" placeholder="@"><span class="hint">You don't need your own Instagram. You can post through a club, parent or guardian account.</span></div>
+    <div id="r-teen" hidden>
+      <p class="hint" style="margin:0">Because you are under 18, we email your parent or guardian a permission form. You are in as soon as they say yes.</p>
+      <div class="fld"><label for="r-gname">Parent or guardian's name</label><input id="r-gname" name="guardian_name"></div>
+      <div class="fld"><label for="r-gemail">Parent or guardian's email</label><input id="r-gemail" name="guardian_email" type="email"></div>
+    </div>
+    <div class="fld"><label for="r-acc">Anything that helps you take part? (optional)</label><textarea id="r-acc" name="access_notes" rows="2"></textarea></div>
+    <label class="opt"><input type="checkbox" name="agree" value="yes"> I will show every person with dignity and respect. Inform and educate, never humiliate.</label>
+    <div class="btnrow"><button class="btn btn--red" type="submit" id="r-go">Get on the air</button></div>
+    <div id="r-msg" role="status" aria-live="polite"></div>
+  </form>
 </section>
 
 <!-- ============ CH 04 ============ -->
@@ -502,6 +541,47 @@ h3{font-size:18px;line-height:1.2}
     });
   });
 
+
+  /* ---- registration ---- */
+  var rf=document.getElementById('regform');
+  if(rf){
+    var rType=document.getElementById('r-type'), rTitle=document.getElementById('regTitle'), rPsaL=document.getElementById('r-psaL'),
+        rTeen=document.getElementById('r-teen'), rMsg=document.getElementById('r-msg'), rGo=document.getElementById('r-go');
+    function rSay(t,bad){ rMsg.innerHTML=t?'<div class="regmsg'+(bad?' bad':'')+'"></div>':''; if(t)rMsg.firstChild.textContent=t; }
+    [].slice.call(document.querySelectorAll('[data-join]')).forEach(function(b){
+      b.addEventListener('click',function(){
+        var club=b.getAttribute('data-join')==='club';
+        rType.value=club?'club':'individual';
+        rTitle.textContent=club?'Start a club':'Register as an individual';
+        rPsaL.textContent=club?'Your club name':'Your PSA name';
+        rf.hidden=false; rSay('');
+        rf.scrollIntoView({block:'start',behavior:body.classList.contains('motion-on')?'smooth':'auto'});
+        setTimeout(function(){ var a=rf.querySelector('input[name=age_group]'); if(a)a.focus(); },50);
+      });
+    });
+    [].slice.call(rf.querySelectorAll('input[name=age_group]')).forEach(function(r){
+      r.addEventListener('change',function(){ rTeen.hidden=r.value!=='13-17'||!r.checked; });
+    });
+    rf.addEventListener('submit',function(e){
+      e.preventDefault();
+      var fd=new FormData(rf), d={}; fd.forEach(function(v,k){ d[k]=String(v).trim(); });
+      if(!d.age_group){ rSay('Choose your age group first.',true); return; }
+      if(!d.legal_name||!d.psa_name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')){ rSay('Add your name, a working email and your '+(d.member_type==='club'?'club':'PSA')+' name.',true); return; }
+      if(d.age_group==='13-17'&&(!d.guardian_name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.guardian_email||''))){ rSay("Add your parent or guardian's name and email.",true); return; }
+      if(d.agree!=='yes'){ rSay('Check the dignity and respect box to finish.',true); return; }
+      rGo.disabled=true; rGo.textContent='Sending...';
+      fetch('/selfadvocacy/api/members/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          rGo.disabled=false; rGo.textContent='Get on the air';
+          if(!j||!j.ok){ rSay((j&&j.error)||'Something went wrong. Please try again.',true); return; }
+          if(j.already){ rSay('You are already on the roster with that email. Your member ID is '+j.member_id+'.'); return; }
+          rf.reset(); rTeen.hidden=true;
+          rSay(j.guardian?'You are almost in. We just emailed your parent or guardian a permission form. Your member ID is '+j.member_id+'. Check your email too.':'You are on the roster. Your member ID is '+j.member_id+'. Check your email for next steps.');
+        })
+        .catch(function(){ rGo.disabled=false; rGo.textContent='Get on the air'; rSay('We could not reach the server. Check your connection and try again.',true); });
+    });
+  }
   /* ---- hardware switches ---- */
   var reduce=false;
   try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
