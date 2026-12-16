@@ -481,5 +481,17 @@
 })();
 </script>
 
+<script>
+/* Links like /arc-membership/?group=neurodivergent-parent-group#step-two
+   open the form with that family group already checked. */
+(function () {
+  var want = new URLSearchParams(location.search).get('group');
+  if (!want) return;
+  want.split(',').forEach(function (g) {
+    var box = document.querySelector('input[name="groups"][value="' + g.trim().replace(/"/g, '') + '"]');
+    if (box) box.checked = true;
+  });
+})();
+</script>
 </body>
 </html>
