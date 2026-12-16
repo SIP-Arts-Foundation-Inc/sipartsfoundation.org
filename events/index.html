@@ -630,11 +630,11 @@
         html+='<div class="sc-whead"><b>'+weekLabel(ws)+'</b><span>'+weekRange(ws)+'</span></div>';
         lastW=key;
       }
-      var link='';
-      if(e.url){
+      var link='', ru=regUrl(e);
+      if(ru){
         link=e.kind==='arc'
-          ? '<a class="sc-link out" href="'+esc(e.url)+'" target="_blank" rel="noopener">Details ↗</a>'
-          : '<a class="sc-link" href="'+esc(e.url)+'">Register</a>';
+          ? '<a class="sc-link out" href="'+esc(ru)+'" target="_blank" rel="noopener">Details ↗</a>'
+          : '<a class="sc-link" href="'+esc(ru)+'">Register</a>';
       }
       html+='<div class="sc-ev '+e.kind+'">'
         +'<button class="sc-main" data-d="'+e.date+'" data-t="'+esc(e.title)+'">'
@@ -675,6 +675,14 @@
     if(view==='list') renderList(); else renderMonth();
   }
 
+  /* Partner events we refer families to register through our one sign-up
+     (the Arc membership page), which remembers families who already joined. */
+  function slugOf(t){return String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+  function regUrl(e){
+    if(e.url) return e.url;
+    if(e.kind==='partner') return '/arc-membership/?event='+encodeURIComponent(e.date+'-'+slugOf(e.title))+'#register-event';
+    return '';
+  }
   function openEvent(date,title){
     var e=EVENTS.filter(function(x){return x.date===date&&x.title===title;})[0];
     if(!e)return;
@@ -687,8 +695,9 @@
     var n=document.getElementById('sc-mnote'); n.hidden=!e.note; n.textContent=e.note||'';
     var b=document.getElementById('sc-mbtn');
     b.onclick=null;
-    if(e.url){
-      b.hidden=false; b.href=e.url;
+    var ru=regUrl(e);
+    if(ru){
+      b.hidden=false; b.href=ru;
       b.textContent=e.kind==='arc'?'Details on The Arc ↗':'Register →';
       if(e.kind==='arc'){b.target='_blank';b.rel='noopener';}else{b.removeAttribute('target');}
     } else if(window.SIPFindRegOption && window.SIPFindRegOption(e.date,e.title)){
