@@ -284,6 +284,13 @@
   }
   .submit-btn:hover { background: var(--teal); }
   .submit-btn:disabled { background: #9bb; cursor: wait; }
+  .fam-box { background: #FAF6EC; border: 1px solid #E6DECB; border-left: 5px solid #0E9AA7; border-radius: 14px; padding: 14px 16px; margin: 0 0 18px; font-size: .97rem; line-height: 1.5; }
+  .fam-box p { margin: 0; }
+  .fam-link { background: none; border: 0; padding: 0; color: #0A7C87; font: inherit; text-decoration: underline; cursor: pointer; }
+  .fam-mail { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-top: 12px; }
+  .fam-mail input[type=email] { flex: 1 1 240px; }
+  .fam-mail .cf-turnstile { flex-basis: 100%; }
+  .fam-mail button { background: #0B2C5C; color: #fff; border: 0; border-radius: 999px; padding: 11px 20px; font-weight: 700; cursor: pointer; }
   .form-status { margin-top: 16px; font-size: .92rem; text-align: center; display: none; padding: 12px; border-radius: 10px; }
   .form-status.ok { display: block; background: #E6F5F0; color: #14605a; }
   .form-status.err { display: block; background: #FBEAEF; color: #9c2d52; }
@@ -696,7 +703,13 @@
     var b=document.getElementById('sc-mbtn');
     b.onclick=null;
     var ru=regUrl(e);
-    if(ru){
+    var regOpt=(ru==='/events/#register'||ru==='#register')&&window.SIPFindRegOption?window.SIPFindRegOption(e.date,e.title):null;
+    if(regOpt){
+      b.hidden=false; b.removeAttribute('target');
+      b.href='?event='+encodeURIComponent(regOpt.value)+'#register';
+      b.textContent='Register →';
+      b.onclick=function(ev){ev.preventDefault();closeEvent();window.SIPSelectEvent(regOpt.value);};
+    } else if(ru){
       b.hidden=false; b.href=ru;
       b.textContent=e.kind==='arc'?'Details on The Arc ↗':'Register →';
       if(e.kind==='arc'){b.target='_blank';b.rel='noopener';}else{b.removeAttribute('target');}
@@ -810,6 +823,18 @@
     <p class="section-lead" style="text-align:center; margin-left:auto; margin-right:auto;">Complete the form below. You will receive a confirmation email, plus a reminder before your event.</p>
 
     <div class="form-card">
+      <div class="fam-box" id="fam-known" hidden>
+        <p>Hi <b id="fam-first"></b>, you are already signed up with us. Pick an event and tap Register. That's it. <button type="button" class="fam-link" id="fam-notme">Not <span id="fam-first2"></span>?</button></p>
+      </div>
+      <div class="fam-box" id="fam-unknown" hidden>
+        <p><b>Signed up with us before?</b> <button type="button" class="fam-link" id="fam-mail-open">Email me a one-tap link</button> and you won't need to fill this out.</p>
+        <form class="fam-mail" id="fam-mail" hidden novalidate>
+          <input type="email" id="fam-email" autocomplete="email" placeholder="Your email" aria-label="Your email">
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAFG1zN5i_gHrCd7s" data-size="auto"></div>
+          <button type="submit" id="fam-send">Email me my link</button>
+        </form>
+        <p id="fam-mail-ok" style="margin-top:10px;font-weight:700;color:#0B2C5C;" hidden>Check your email. If you have signed up with us before, your one-tap link is on its way. Nothing there in a few minutes? You may be new here, so use the form below.</p>
+      </div>
       <div class="form-row">
         <label for="f-event">Event <span class="req">*</span></label>
         <select id="f-event" required>
@@ -817,7 +842,7 @@
         </select>
       </div>
 
-      <div class="form-two">
+      <div class="form-two" id="row-who">
         <div class="form-row">
           <label for="f-name">Full Name <span class="req">*</span></label>
           <input type="text" id="f-name" autocomplete="name" required>
@@ -829,18 +854,18 @@
       </div>
 
       <div class="form-two">
-        <div class="form-row">
+        <div class="form-row" id="row-phone">
           <label for="f-phone">Phone <span class="req">*</span></label>
           <input type="tel" id="f-phone" autocomplete="tel" required>
         </div>
-        <div class="form-row">
+        <div class="form-row" id="row-zip">
           <label for="f-zip">ZIP Code <span class="req">*</span></label>
           <input type="text" id="f-zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="e.g. 62220" required>
         </div>
       </div>
 
       <div class="form-two">
-        <div class="form-row">
+        <div class="form-row" id="row-type">
           <label for="f-type">I am a&hellip; <span class="req">*</span></label>
           <select id="f-type" required>
             <option value="">Select&hellip;</option>
@@ -854,7 +879,7 @@
             <option>Community Member</option>
           </select>
         </div>
-        <div class="form-row">
+        <div class="form-row" id="row-age">
           <label for="f-age">Child's Age Group</label>
           <select id="f-age">
             <option value="">Select&hellip;</option>
@@ -869,7 +894,7 @@
         </div>
       </div>
 
-      <div class="form-row">
+      <div class="form-row" id="row-heard">
         <label for="f-heard">How did you hear about us?</label>
         <select id="f-heard">
           <option value="">Select&hellip;</option>
@@ -888,7 +913,7 @@
         <textarea id="f-accom" rows="3" placeholder="Let us know how we can make this event accessible for you and your family."></textarea>
       </div>
 
-      <div class="form-row consent-row">
+      <div class="form-row consent-row" id="row-consent">
         <input type="checkbox" id="f-consent" checked>
         <label for="f-consent" style="font-weight:400;">I agree to receive event communications from SIP Arts Foundation, including my confirmation and event reminders.</label>
       </div>
@@ -1113,6 +1138,7 @@ function submitRegistration() {
   status.className = 'form-status';
   status.textContent = '';
 
+  if (window.SIPFamily && window.SIPFamily.known) { submitOneTap(); return; }
   var data = {
     eventId: document.getElementById('f-event').value,
     name: document.getElementById('f-name').value.trim(),
@@ -1149,6 +1175,7 @@ function submitRegistration() {
       if (res.ok) {
         status.className = 'form-status ok';
         status.textContent = 'You are registered! A confirmation email is on its way to ' + data.email + '.';
+        rememberFamily(data, status);
         ['f-name','f-email','f-phone','f-accom'].forEach(function (id) { document.getElementById(id).value = ''; });
         document.getElementById('f-event').value = '';
       } else {
@@ -1170,6 +1197,109 @@ function submitRegistration() {
 }
 
 document.getElementById('f-submit').addEventListener('click', submitRegistration);
+
+/* Families who already signed up with us register in one tap. This device remembers
+   them with one cookie (set by sipartsfoundation.org/api/outreach). Registrations still
+   go into the SIP Event Registrations sheet, so confirmations and reminders work as before. */
+window.SIPFamily = { known: false };
+function famShow(id, on) { var el = document.getElementById(id); if (el) el.hidden = !on; }
+function famApply(me) {
+  var known = !!(me && me.known);
+  window.SIPFamily = known ? { known: true, has: me.has || {} } : { known: false };
+  famShow('fam-known', known); famShow('fam-unknown', !known);
+  if (known) {
+    document.getElementById('fam-first').textContent = me.first || 'there';
+    document.getElementById('fam-first2').textContent = me.first || 'you';
+  }
+  var h = (me && me.has) || {};
+  famShow('row-who', !known); famShow('row-heard', !known); famShow('row-consent', !known); famShow('row-age', !known);
+  famShow('row-phone', !known || !h.phone); famShow('row-zip', !known || !h.zip); famShow('row-type', !known || !h.ptype);
+}
+fetch('/api/outreach/me', { credentials: 'same-origin', cache: 'no-store' })
+  .then(function (r) { return r.json(); }).then(famApply).catch(function () { famApply(null); });
+
+function submitOneTap() {
+  var status = document.getElementById('f-status');
+  var btn = document.getElementById('f-submit');
+  var eventId = document.getElementById('f-event').value;
+  status.className = 'form-status'; status.textContent = '';
+  function err(m) { btn.disabled = false; btn.textContent = 'Register'; status.className = 'form-status err'; status.textContent = m; }
+  if (!eventId) { err('Please select an event.'); return; }
+  var body = { eventId: eventId, accommodations: document.getElementById('f-accom').value.trim() };
+  if (!document.getElementById('row-phone').hidden) body.phone = document.getElementById('f-phone').value.trim();
+  if (!document.getElementById('row-zip').hidden) {
+    body.zip = document.getElementById('f-zip').value.trim();
+    body.county = window.SIPZipCounty ? window.SIPZipCounty.lookup(body.zip) : '';
+  }
+  if (!document.getElementById('row-type').hidden) body.participantType = document.getElementById('f-type').value;
+  btn.disabled = true; btn.textContent = 'Registering…';
+  fetch('/api/outreach/sheet-rsvp', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      btn.disabled = false; btn.textContent = 'Register';
+      if (res && res.ok) {
+        status.className = 'form-status ok';
+        status.textContent = res.already ? 'You are already registered for this one. See you there.' : 'You are registered! Your confirmation email is on its way.';
+        document.getElementById('f-event').value = ''; document.getElementById('f-accom').value = '';
+        return;
+      }
+      if (res && res.error === 'need') {
+        (res.need || []).forEach(function (n) { famShow('row-' + n, true); });
+        err('Just this once, please add the highlighted details, then tap Register.');
+        return;
+      }
+      if (res && res.error === 'unknown') { famApply(null); err('Please fill out the form below to register.'); return; }
+      err((res && res.error && res.error.length < 120 && res.error !== 'sheet') ? res.error : 'Something went wrong. Please try again, or email info@sipartsfoundation.org.');
+    })
+    .catch(function () { err('We could not reach the server. Please try again.'); });
+}
+
+function rememberFamily(data, status) {
+  fetch('/api/outreach/remember', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ eventId: data.eventId, name: data.name, email: data.email, phone: data.phone, zip: data.zip, county: data.county,
+      participantType: data.participantType, childAge: data.childAge, howHeard: data.howHeard }) })
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      if (res && res.remembered) {
+        status.textContent += ' Next time, registering on this device is one tap.';
+        fetch('/api/outreach/me', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(famApply);
+      }
+    }).catch(function () {});
+}
+
+document.getElementById('fam-notme').addEventListener('click', function () {
+  fetch('/api/outreach/forget', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+    .finally(function () { famApply(null); });
+});
+document.getElementById('fam-mail-open').addEventListener('click', function () {
+  famShow('fam-mail', true);
+  if (!document.getElementById('cf-ts-script')) {
+    var sc = document.createElement('script'); sc.id = 'cf-ts-script';
+    sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'; sc.async = true; sc.defer = true;
+    document.head.appendChild(sc);
+  }
+  document.getElementById('fam-email').focus();
+});
+document.getElementById('fam-mail').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var f = this, email = document.getElementById('fam-email').value.trim();
+  var status = document.getElementById('f-status');
+  function err(m) { status.className = 'form-status err'; status.textContent = m; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err('Please check your email address.'); return; }
+  var t = f.querySelector('[name="cf-turnstile-response"]');
+  if (!t || !t.value) { err('Please complete the security check, then try again.'); return; }
+  var sel = document.getElementById('f-event').value;
+  var b = document.getElementById('fam-send'); b.disabled = true; b.textContent = 'Sending…';
+  fetch('/api/outreach/rsvp-email', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: email, turnstile: t.value, back: '/events/' + (sel ? '?event=' + sel : '') + '#register' }) })
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      b.disabled = false; b.textContent = 'Email me my link';
+      if (res && res.ok) { f.hidden = true; famShow('fam-mail-ok', true); status.className = 'form-status'; status.textContent = ''; return; }
+      if (window.turnstile) { try { window.turnstile.reset(f.querySelector('.cf-turnstile')); } catch (x) {} }
+      err(res && res.error === 'verification' ? 'The security check did not go through. Please try again.' : 'Something went wrong. Please try again.');
+    }).catch(function () { b.disabled = false; b.textContent = 'Email me my link'; err('We could not reach the server. Please try again.'); });
+});
 loadEventOptions();
 </script>
 <script src="/assets/zip-county.js"></script>
