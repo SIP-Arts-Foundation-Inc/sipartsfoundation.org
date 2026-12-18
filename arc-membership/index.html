@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Arc of Illinois Membership | SIP Arts Foundation</title>
-<meta name="description" content="Families connected to Southern Illinois Pathways can claim a free Arc of Illinois membership and join our family groups across the Metro East.">
+<title>Family Groups Sign Up | SIP Arts Foundation</title>
+<meta name="description" content="Sign up with Southern Illinois Pathways to join our family groups across the Metro East.">
 <meta name="theme-color" content="#0B2C5C">
 <link rel="icon" href="/favicon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Free Arc of Illinois Membership">
-<meta property="og:description" content="Families connected to Southern Illinois Pathways can claim a free Arc of Illinois membership and join our family groups across the Metro East.">
+<meta property="og:title" content="Join Our Family Groups">
+<meta property="og:description" content="Sign up with Southern Illinois Pathways to join our family groups across the Metro East.">
 <meta property="og:url" content="https://sipartsfoundation.org/arc-membership/">
 <link rel="canonical" href="https://sipartsfoundation.org/arc-membership/">
 <meta property="og:image" content="https://sipartsfoundation.org/arc-membership/ashley-sattler.jpg">
@@ -175,9 +175,8 @@
 <section class="aj-hero">
   <div class="aj-wrap">
     <p class="aj-kicker">Southern Illinois Pathways</p>
-    <h1>Your free Arc of Illinois membership</h1>
-    <p class="aj-lede">Southern Illinois Pathways is an organizational affiliate of The Arc of Illinois, and that membership extends to you. Families connected to us can claim a complimentary Arc of Illinois membership at no cost, with advocacy updates, webinars, family guides, and statewide events where you can meet other families and self advocates.</p>
-    <p class="aj-lede">Two steps, about five minutes.</p>
+    <h1>Join our family groups</h1>
+    <p class="aj-lede">Sign up once to join our family groups across the Metro East and hear what is coming up next.</p>
   </div>
 </section>
 
@@ -211,28 +210,9 @@
   </div>
 </section>
 
-<section class="aj-sec" id="step-one">
-  <div class="aj-wrap">
-    <span class="aj-step">Step one</span>
-    <h2>Claim your membership with The Arc</h2>
-    <p class="aj-sub">This part happens on The Arc of Illinois website. Each family enrolls itself, so there is nothing for us to submit for you.</p>
-
-    <ol class="aj-steps">
-      <li><b>Choose Chapter Free</b> as your membership level. Individual and Family are $25. Chapter Free is $0 and there is no payment step.</li>
-      <li><b>Enter Southern Illinois Pathways</b> in the Company Name field, so The Arc connects your membership to us.</li>
-      <li><b>Fill in your contact information</b> and submit.</li>
-    </ol>
-
-    <p class="aj-note">One thing to watch: the auto renew box is checked by default. Uncheck it if you would rather renew yourself each year.</p>
-
-    <p><a class="aj-btn aj-btn-navy" href="https://thearcofil.app.neoncrm.com/forms/signup-membership" target="_blank" rel="noopener">Claim your free membership <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-  </div>
-</section>
-
 <section class="aj-sec aj-cream" id="step-two">
   <div class="aj-wrap">
-    <span class="aj-step">Step two</span>
-    <h2>Tell us you are in</h2>
+    <h2>Sign up with us</h2>
     <p class="aj-sub">So we can welcome you, send you what is coming up, and get you into the family groups you pick below. We never share your information.</p>
 
     <form id="ajForm" class="aj-form" novalidate>
@@ -267,8 +247,6 @@
         <label class="aj-check"><input type="checkbox" name="groups" value="neurodivergent-parent-group"> <span><b>Neurodivergent Parent Support Group</b><small>Hosted by We Rock the Spectrum in Edwardsville. Tell us you want to come and we will go as a group.</small></span></label>
       </fieldset>
 
-      <label class="aj-check aj-single"><input type="checkbox" id="aj-arc" name="arc"> <span><b>I claimed my free Arc of Illinois membership</b><small>No rush if you have not yet. Check back in when you do.</small></span></label>
-
       <div class="aj-honeypot" aria-hidden="true"><label for="aj-website">Leave this blank</label><input type="text" id="aj-website" name="website" tabindex="-1" autocomplete="off"></div>
 
       <div class="cf-turnstile" data-sitekey="0x4AAAAAAFG1zN5i_gHrCd7s" data-size="auto"></div>
@@ -290,10 +268,8 @@
 <section class="aj-sec" id="questions">
   <div class="aj-wrap aj-narrow">
     <h2>Questions families ask</h2>
-    <p class="aj-q"><b>Does it really cost nothing?</b> Yes. Chapter Free is a real membership level, priced at zero, with no payment step.</p>
-    <p class="aj-q"><b>Do I have to be a member to come to your events?</b> No. Everything we host is open and free whether you join The Arc or not.</p>
-    <p class="aj-q"><b>What does The Arc membership get me?</b> Advocacy updates, free webinars, family guides, and statewide events like the Speak Up and Speak Out Summit.</p>
-    <p class="aj-q"><b>I need help filling it out.</b> Call or text <a href="tel:+16188232423">618-823-2423</a>. We will walk through it with you.</p>
+    <p class="aj-q"><b>Do I have to sign up to come to your events?</b> No. Everything we host is open and free.</p>
+    <p class="aj-q"><b>I need help signing up.</b> Call or text <a href="tel:+16188232423">618-823-2423</a>. We will walk through it with you.</p>
   </div>
 </section>
 
@@ -461,7 +437,6 @@
     if (interests.indexOf('Community updates') === -1) { interests.push('Community updates'); }
 
     var tags = groups.slice();
-    if (document.getElementById('aj-arc').checked) { tags.push('arc-membership'); }
 
     var county = window.SIPZipCounty ? window.SIPZipCounty.lookup(zip.value.trim()) : '';
     if (!county) { county = 'Other / Outside service area'; }
