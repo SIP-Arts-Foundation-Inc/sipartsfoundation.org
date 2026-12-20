@@ -1,0 +1,98 @@
+name: Patch sibling sites over SFTP
+
+# Run by hand from the Actions tab. Uses the same InterServer credentials the
+# deploy workflow already uses, to reach the other sites on the same account.
+# mode "probe" only looks and reports. mode "apply" makes the text
+# replacements listed below and uploads the files back.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "probe or apply"
+        required: true
+        default: "probe"
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install paramiko
+        run: pip install --quiet paramiko
+
+      - name: Connect and work
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_REMOTE_PATH: ${{ secrets.SFTP_REMOTE_PATH }}
+          MODE: ${{ github.event.inputs.mode }}
+        run: |
+          python3 - <<'PY'
+          import os, posixpath, paramiko
+
+          host = os.environ["SFTP_HOST"]
+          user = os.environ["SFTP_USER"]
+          pwd = os.environ["SFTP_PASSWORD"]
+          port = int(os.environ.get("SFTP_PORT") or 22)
+          anchor = (os.environ.get("SFTP_REMOTE_PATH") or ".").rstrip("/")
+          mode = (os.environ.get("MODE") or "probe").strip()
+
+          t = paramiko.Transport((host, port))
+          t.connect(username=user, password=pwd)
+          sftp = paramiko.SFTPClient.from_transport(t)
+
+          def listing(p):
+              try:
+                  return sorted(sftp.listdir(p))
+              except Exception as e:
+                  return "ERR: %s" % e
+
+          domains_dir = posixpath.dirname(posixpath.dirname(anchor))
+          print("sites beside this one:", listing(domains_dir))
+
+          EDITS = {
+            "southernilpathways.com/public_html/disability/privacy/index.html": [
+              ("the information you share through the navigator form",
+               "the information you share through the support form"),
+              ("sent to the Disability Pathways navigator inbox, which our navigator team manages",
+               "sent to the Disability Pathways support inbox, which our team manages"),
+              ("submissions are handled through the navigator email workflow",
+               "submissions are handled through our support email inbox"),
+            ],
+            "metroeastcareers.com/public_html/script.js": [
+              ("const form=document.querySelector('#interest-form');form.addEventListener(",
+               "const form=document.querySelector('#interest-form');if(form)form.addEventListener("),
+            ],
+          }
+
+          for rel, edits in EDITS.items():
+              full = posixpath.join(domains_dir, rel)
+              try:
+                  st = sftp.stat(full)
+              except Exception as e:
+                  print("MISS  %-58s %s" % (rel, e))
+                  continue
+              print("FOUND %-58s %d bytes" % (rel, st.st_size))
+              with sftp.open(full, "rb") as fh:
+                  data = fh.read().decode("utf-8")
+              hits = [(old in data) for old, _ in edits]
+              print("      text matches:", hits)
+              if mode != "apply":
+                  continue
+              before = data
+              for old, new in edits:
+                  if old in data:
+                      data = data.replace(old, new)
+              if data == before:
+                  print("      NO CHANGE")
+                  continue
+              with sftp.open(full + ".bak-claude", "wb") as fh:
+                  fh.write(before.encode("utf-8"))
+              with sftp.open(full, "wb") as fh:
+                  fh.write(data.encode("utf-8"))
+              print("      PATCHED, backup written beside it")
+
+          sftp.close()
+          t.close()
+          PY
