@@ -256,6 +256,7 @@ h3{font-size:18px;line-height:1.2}
         <button class="chan" role="tab" id="t3" aria-selected="false" aria-controls="p3" data-p="p3" tabindex="-1"><span>CH 03 · Join</span><span class="chan__dot"></span></button>
         <button class="chan" role="tab" id="t4" aria-selected="false" aria-controls="p4" data-p="p4" tabindex="-1"><span>CH 04 · What you earn</span><span class="chan__dot"></span></button>
         <button class="chan" role="tab" id="t5" aria-selected="false" aria-controls="p5" data-p="p5" tabindex="-1"><span>CH 05 · Beyond the reel</span><span class="chan__dot"></span></button>
+        <button class="chan" role="tab" id="t6" aria-selected="false" aria-controls="p6" data-p="p6" tabindex="-1"><span>CH 06 · Challenge hub</span><span class="chan__dot"></span></button>
       </div>
       <div class="clock"><span class="lamp" aria-hidden="true"></span><span id="clock">BROADCAST</span></div>
     </div>
@@ -283,6 +284,7 @@ h3{font-size:18px;line-height:1.2}
       <div class="btnrow">
         <button class="btn btn--red" type="button" data-go="p3">Join the broadcast</button>
         <button class="btn" type="button" data-go="p2">See how it works</button>
+        <button class="btn" type="button" data-go="p6">This month’s challenge</button>
       </div>
     </div>
     <div class="monitor">
@@ -399,7 +401,7 @@ h3{font-size:18px;line-height:1.2}
     </div>
     <div class="fld"><label for="r-ig">Instagram handle (optional)</label><input id="r-ig" name="instagram" placeholder="@"><span class="hint">You don't need your own Instagram. You can post through a club, parent or guardian account.</span></div>
     <div id="r-teen" hidden>
-      <p class="hint" style="margin:0">Because you are under 18, we email your parent or guardian a permission form. You are in as soon as they say yes.</p>
+      <p class="hint" style="margin:0">Because you are under 18, we email your parent or guardian a permission form. Use their own email address, not yours. You can begin participating once consent is received and your PSA name and membership are approved.</p>
       <div class="fld"><label for="r-gname">Parent or guardian's name</label><input id="r-gname" name="guardian_name"></div>
       <div class="fld"><label for="r-gemail">Parent or guardian's email</label><input id="r-gemail" name="guardian_email" type="email"></div>
     </div>
@@ -407,6 +409,7 @@ h3{font-size:18px;line-height:1.2}
     <label class="opt"><input type="checkbox" name="agree" value="yes"> I will show every person with dignity and respect. Inform and educate, never humiliate.</label>
     <div class="btnrow"><button class="btn btn--red" type="submit" id="r-go">Get on the air</button></div>
     <div id="r-msg" role="status" aria-live="polite"></div>
+    <div id="r-next" hidden><button class="btn" type="button" data-go="p6">Open the onboarding and challenge hub</button></div>
   </form>
 </section>
 
@@ -459,6 +462,61 @@ h3{font-size:18px;line-height:1.2}
     <p>Belonging here is not conditional on productivity. Show up when you can, in the way that works for you.</p>
   </div>
 </section>
+<!-- ============ CH 06 ============ -->
+<section class="panel stack" id="p6" role="tabpanel" aria-labelledby="t6" hidden>
+  <div class="stack">
+    <span class="eyebrow">Member start here</span>
+    <h2>Monthly challenge hub</h2>
+    <p class="lede">Show up. Skill up. Speak up. Your onboarding, monthly awareness prompts and PSA submission are all here.</p>
+  </div>
+  <div class="cols">
+    <div class="monitor">
+      <div class="monitor__hd"><span>Adult volunteer advocates · 18+</span></div>
+      <p>Start with the adult welcome kit, then join our online volunteer meetups. Complete the onboarding checklist and follow the content rules.</p>
+      <div class="btnrow"><a class="btn" href="https://docs.google.com/document/d/1Nz5USfGvQOmQZjqIJeNecjqnhRMR2uvQTcnW9Oqgn7w/edit" target="_blank" rel="noopener noreferrer">Adult welcome kit</a><a class="btn" href="https://www.meetup.com/psa-volunteer-advocates/" target="_blank" rel="noopener noreferrer">Meetup group</a></div>
+    </div>
+    <div class="monitor">
+      <div class="monitor__hd"><span>Youth advocates · 13–17</span></div>
+      <p>Register with your own email and your parent or guardian's separate email. Wait for permission and membership approval before submitting. You may participate through an approved club or guardian's account; you never need to disclose a diagnosis or appear on camera.</p>
+      <div class="btnrow"><button class="btn" type="button" data-go="p3">Registration and permission</button></div>
+    </div>
+  </div>
+  <div class="monitor">
+    <div class="monitor__hd"><span id="bc-label">Current broadcast</span><span id="bc-deadline"></span></div>
+    <div id="bc-state" role="status" aria-live="polite">Loading this month's awareness challenges…</div>
+    <ol class="ticks" id="bc-topics" hidden><li><strong>Disability awareness:</strong> <span id="bc-c1"></span></li><li><strong>Mental health awareness:</strong> <span id="bc-c2"></span></li></ol>
+    <button class="btn" type="button" id="bc-retry" hidden>Try again</button>
+  </div>
+  <div class="monitor">
+    <div class="monitor__hd"><span>Before you submit</span></div>
+    <ul class="ticks">
+      <li>Research three facts using reliable sources and create a PSA with one clear message.</li>
+      <li>Include your approved PSA name and official logo, and tag @pathwaysselfadvocates.</li>
+      <li>Get permission from everyone depicted, keep diagnoses private, and include captions and alt text.</li>
+      <li>Use only images and music you have permission to use.</li>
+    </ul>
+    <p>Use your registered email and membership ID. If you are waiting for approval, you can read and plan your challenge now.</p>
+    <div class="btnrow"><a class="btn" href="https://www.canva.com/d/HCUQMVG3fs9P-p5" target="_blank" rel="noopener noreferrer">PSA brand guide</a></div>
+  </div>
+  <form class="regform" id="ch-accept">
+    <h3>Accept your challenge</h3>
+    <div class="fld"><label for="a-email">Registered email</label><input type="email" required id="a-email" name="email" autocomplete="email"></div>
+    <div class="fld"><label for="a-id">Membership ID</label><input required id="a-id" name="member_id" pattern="PSA-[A-Z0-9]{6}" placeholder="PSA-XXXXXX"></div>
+    <fieldset><legend>Choose one or both</legend><label class="opt"><input type="checkbox" name="c1" value="1"> Disability awareness</label><label class="opt"><input type="checkbox" name="c2" value="1"> Mental health awareness</label></fieldset>
+    <div class="btnrow"><button type="submit" class="btn btn--red" disabled>Accept challenge</button></div>
+    <div role="status" aria-live="polite" class="ch-msg"></div>
+  </form>
+  <form class="regform" id="ch-submit">
+    <h3>Submit your completed PSA</h3>
+    <div class="fld"><label for="s-email">Registered email</label><input type="email" required id="s-email" name="email" autocomplete="email"></div>
+    <div class="fld"><label for="s-id">Membership ID</label><input required id="s-id" name="member_id" pattern="PSA-[A-Z0-9]{6}" placeholder="PSA-XXXXXX"></div>
+    <fieldset><legend>Challenge completed</legend><label class="opt"><input type="radio" name="challenge" value="c1" required> Disability awareness</label><label class="opt"><input type="radio" name="challenge" value="c2" required> Mental health awareness</label></fieldset>
+    <div class="fld"><label for="s-url">Public link to your PSA</label><input type="url" required id="s-url" name="post_url" placeholder="https://…"></div>
+    <div class="btnrow"><button type="submit" class="btn btn--red" disabled>Submit PSA</button></div>
+    <div role="status" aria-live="polite" class="ch-msg"></div>
+  </form>
+  <p class="note">Need help with your membership, permission, logo or volunteer hours? Email <a href="mailto:info@psa.sipaf.org">info@psa.sipaf.org</a>. Hours are credited after review, not just for submitting a link.</p>
+</section>
       </div><!-- /panels -->
 
       <div class="crawl" aria-hidden="true">
@@ -506,7 +564,8 @@ h3{font-size:18px;line-height:1.2}
              p2:'CH 02 · How it works · The monthly cycle',
              p3:'CH 03 · Join · Individual and club registration',
              p4:'CH 04 · What you earn · Four separate counters',
-             p5:'CH 05 · Beyond the reel · Meetups, projects and leadership'};
+             p5:'CH 05 · Beyond the reel · Meetups, projects and leadership',
+             p6:'CH 06 · Challenge hub · Onboarding, prompts and submissions'};
 
   function show(id,focus){
     tabs.forEach(function(t){
@@ -517,6 +576,12 @@ h3{font-size:18px;line-height:1.2}
       if(on&&focus)t.focus();
     });
     if(slug&&slugs[id])slug.textContent=slugs[id];
+    if(id==='p6'){
+      if(location.hash!=='#/challenge') history.replaceState(null,'','#/challenge');
+      loadBroadcast();
+    }else if(location.hash==='#/challenge'||location.hash==='#challenge'){
+      history.replaceState(null,'',location.pathname+location.search);
+    }
     if(body.classList.contains('motion-on')){
       wipe.classList.remove('go');
       void wipe.offsetWidth;
@@ -554,7 +619,7 @@ h3{font-size:18px;line-height:1.2}
         rType.value=club?'club':'individual';
         rTitle.textContent=club?'Start a club':'Register as an individual';
         rPsaL.textContent=club?'Your club name':'Your PSA name';
-        rf.hidden=false; rSay('');
+        rf.hidden=false; rSay(''); document.getElementById('r-next').hidden=true;
         rf.scrollIntoView({block:'start',behavior:body.classList.contains('motion-on')?'smooth':'auto'});
         setTimeout(function(){ var a=rf.querySelector('input[name=age_group]'); if(a)a.focus(); },50);
       });
@@ -568,6 +633,7 @@ h3{font-size:18px;line-height:1.2}
       if(!d.age_group){ rSay('Choose your age group first.',true); return; }
       if(!d.legal_name||!d.psa_name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')){ rSay('Add your name, a working email and your '+(d.member_type==='club'?'club':'PSA')+' name.',true); return; }
       if(d.age_group==='13-17'&&(!d.guardian_name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.guardian_email||''))){ rSay("Add your parent or guardian's name and email.",true); return; }
+      if(d.age_group==='13-17'&&d.email.toLowerCase()===d.guardian_email.toLowerCase()){ rSay('Use your parent or guardian’s separate email address, not your own.',true); return; }
       if(d.agree!=='yes'){ rSay('Check the dignity and respect box to finish.',true); return; }
       rGo.disabled=true; rGo.textContent='Sending...';
       fetch('/selfadvocacy/api/members/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
@@ -575,13 +641,64 @@ h3{font-size:18px;line-height:1.2}
         .then(function(j){
           rGo.disabled=false; rGo.textContent='Get on the air';
           if(!j||!j.ok){ rSay((j&&j.error)||'Something went wrong. Please try again.',true); return; }
-          if(j.already){ rSay('You are already on the roster with that email. Your member ID is '+j.member_id+'.'); return; }
-          rf.reset(); rTeen.hidden=true;
+          if(j.already){ rSay('You are already on the roster with that email. Your member ID is '+j.member_id+'.'); document.getElementById('r-next').hidden=false; return; }
+          rf.reset(); rTeen.hidden=true; document.getElementById('r-next').hidden=false;
           rSay(j.guardian?'You are almost in. We just emailed your parent or guardian a permission form. Your member ID is '+j.member_id+'. Check your email too.':'You are on the roster. Your member ID is '+j.member_id+'. Check your email for next steps.');
         })
         .catch(function(){ rGo.disabled=false; rGo.textContent='Get on the air'; rSay('We could not reach the server. Check your connection and try again.',true); });
     });
   }
+
+  /* ---- monthly challenge and backward-compatible email links ---- */
+  var api='/selfadvocacy/api/members/', bc=null, bcLoading=false;
+  var bcState=document.getElementById('bc-state'), bcTopics=document.getElementById('bc-topics'), bcRetry=document.getElementById('bc-retry');
+  var chForms=[document.getElementById('ch-accept'),document.getElementById('ch-submit')];
+  function enableChallengeForms(on){ chForms.forEach(function(f){ f.querySelector('button[type=submit]').disabled=!on; }); }
+  function loadBroadcast(){
+    if(bcLoading||bc)return;
+    bcLoading=true; bcRetry.hidden=true; bcState.textContent='Loading the current broadcast…'; enableChallengeForms(false);
+    fetch(api+'broadcast',{headers:{Accept:'application/json'},cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error('Broadcast unavailable'); return r.json();})
+      .then(function(d){
+        if(!d||d.error||!d.broadcast_no||!d.c1_title||!d.c2_title)throw new Error('No broadcast available');
+        bc=d;
+        document.getElementById('bc-label').textContent='Broadcast '+d.broadcast_no+' · '+d.month_label;
+        document.getElementById('bc-deadline').textContent='Closes '+d.closes_on;
+        document.getElementById('bc-c1').textContent=d.c1_title;
+        document.getElementById('bc-c2').textContent=d.c2_title;
+        bcTopics.hidden=false;
+        var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+        var fields={};parts.forEach(function(p){fields[p.type]=p.value;});var today=fields.year+'-'+fields.month+'-'+fields.day;
+        var open=d.opens_on<=today&&today<=d.closes_on;
+        bcState.textContent=open?'Choose one or both awareness topics.':'This broadcast is closed. Check back for the next one.';
+        enableChallengeForms(open);
+      })
+      .catch(function(){bcState.textContent='We could not load the current challenge. Please try again or email us.';bcRetry.hidden=false;enableChallengeForms(false);})
+      .finally(function(){bcLoading=false;});
+  }
+  bcRetry.addEventListener('click',function(){bc=null;loadBroadcast();});
+  function routeChallenge(){if(location.hash==='#/challenge'||location.hash==='#challenge')show('p6',false);}
+  window.addEventListener('hashchange',routeChallenge);
+  routeChallenge();
+  chForms.forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault(); if(!bc)return;
+      var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim();});
+      var action=f.id==='ch-accept'?'accept':'submit', msg=f.querySelector('.ch-msg'), btn=f.querySelector('button[type=submit]');
+      function say(t,bad){msg.textContent=t;msg.className='ch-msg regmsg'+(bad?' bad':'');}
+      if(!/^PSA-[A-Z0-9]{6}$/.test(d.member_id)){say('Enter the membership ID from your welcome email.',true);return;}
+      if(action==='accept'&&!d.c1&&!d.c2){say('Choose at least one awareness topic.',true);return;}
+      if(action==='submit'&&!/^https:\/\/\S+/i.test(d.post_url)){say('Enter the full link beginning with https://.',true);return;}
+      d.broadcast_no=bc.broadcast_no;
+      btn.disabled=true;say('Sending…');
+      fetch(api+action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)})
+        .then(function(r){return r.json().then(function(j){if(!r.ok||!j||!j.ok)throw new Error(j&&j.error||'The request was not accepted.'); return j;});})
+        .then(function(){say(action==='accept'?'Challenge accepted. Watch for your confirmation email.':'Your PSA was received for review. Thank you for speaking up.');f.reset();})
+        .catch(function(err){say(err.message==='Failed to fetch'?'Could not reach the server. Please try again.':err.message,true);})
+        .finally(function(){btn.disabled=false;});
+    });
+  });
+
   /* ---- hardware switches ---- */
   var reduce=false;
   try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
