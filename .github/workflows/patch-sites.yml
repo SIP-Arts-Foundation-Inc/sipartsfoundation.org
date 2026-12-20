@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "probe or apply"
+        description: "probe, apply or cleanup"
         required: true
         default: "probe"
 
@@ -114,6 +114,18 @@ jobs:
                'so we can count your binder for your area.'),
             ],
           }
+
+          if mode == "cleanup":
+              for rel in ["southernilpathways.com/public_html/disability/privacy/index.html",
+                          "southernilpathways.com/public_html/signup/embed.html",
+                          "metroeastcareers.com/public_html/script.js"]:
+                  bak = posixpath.join(domains_dir, rel) + ".bak-claude"
+                  try:
+                      sftp.remove(bak)
+                      print("removed backup:", rel + ".bak-claude")
+                  except Exception as e:
+                      print("no backup to remove for", rel, "(%s)" % type(e).__name__)
+              sftp.close(); t.close(); raise SystemExit(0)
 
           for rel, edits in EDITS.items():
               full = posixpath.join(domains_dir, rel)
