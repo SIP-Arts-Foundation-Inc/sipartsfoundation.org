@@ -97,17 +97,21 @@ jobs:
           print("sites beside this one:", listing(domains_dir))
 
           EDITS = {
-            "southernilpathways.com/public_html/disability/privacy/index.html": [
-              ("the information you share through the navigator form",
-               "the information you share through the support form"),
-              ("sent to the Disability Pathways navigator inbox, which our navigator team manages",
-               "sent to the Disability Pathways support inbox, which our team manages"),
-              ("submissions are handled through the navigator email workflow",
-               "submissions are handled through our support email inbox"),
-            ],
-            "metroeastcareers.com/public_html/script.js": [
-              ("const form=document.querySelector('#interest-form');form.addEventListener(",
-               "const form=document.querySelector('#interest-form');if(form)form.addEventListener("),
+            "southernilpathways.com/public_html/signup/embed.html": [
+              ('<div class="field full"><label for="county">County</label>\n<select id="county" name="county" required aria-describedby="county-err">\n<option value="">Choose your county</option>\n<option>Madison</option><option>St. Clair</option><option>Monroe</option><option>Clinton</option><option>Bond</option><option>Calhoun</option><option>Jersey</option><option>Macoupin</option><option>Jackson</option><option>Other / Outside service area</option>\n</select><p class="error-text" id="county-err" role="alert"></p></div>\n<div class="field full" id="county-other-wrap" hidden><label for="county_other">Which county? <span>(optional)</span></label><input type="text" id="county_other" name="county_other" maxlength="60"></div>',
+               '<div class="field full"><label for="zip">ZIP code</label>\n<input type="text" id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required aria-describedby="zip-err">\n<p class="error-text" id="zip-err" role="alert"></p></div>'),
+              ('var county = $("county"), otherWrap = $("county-other-wrap");\n\n  county.addEventListener("change", function(){\n    otherWrap.hidden = county.value !== "Other / Outside service area";\n  });\n\n  ',
+               'var zip = $("zip");\n\n  '),
+              ('county: "Please choose your county.",',
+               'zip: "Please add your 5 digit ZIP code.",'),
+              ('if (!county.value) { setError("county", MESSAGES.county); ok = false; firstBad = firstBad || county; } else setError("county", "");',
+               'if (!/^[0-9]{5}$/.test(zip.value.trim())) { setError("zip", MESSAGES.zip); ok = false; firstBad = firstBad || zip; } else setError("zip", "");'),
+              ('      county: county.value,\n      county_other: $("county_other").value.trim(),',
+               '      zip: zip.value.trim(),'),
+              ('if (code === "county") setError("county", MESSAGES.county);',
+               'if (code === "zip") setError("zip", MESSAGES.zip);'),
+              ('so we can count your binder for your county.',
+               'so we can count your binder for your area.'),
             ],
           }
 
