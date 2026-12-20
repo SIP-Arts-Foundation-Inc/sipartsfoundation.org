@@ -3,7 +3,7 @@ name: Patch sibling sites over SFTP
 # Run by hand from the Actions tab. Uses the same InterServer credentials the
 # deploy workflow already uses, to reach the other sites on the same account.
 # mode "probe" only looks and reports. mode "apply" makes the text
-# replacements listed below and uploads the files back.
+# replacements listed below and uploads the files back, keeping a backup.
 on:
   workflow_dispatch:
     inputs:
@@ -29,18 +29,63 @@ jobs:
           MODE: ${{ github.event.inputs.mode }}
         run: |
           python3 - <<'PY'
-          import os, posixpath, paramiko
+          import os, socket, posixpath, paramiko
 
-          host = os.environ["SFTP_HOST"]
-          user = os.environ["SFTP_USER"]
-          pwd = os.environ["SFTP_PASSWORD"]
-          port = int(os.environ.get("SFTP_PORT") or 22)
+          raw_host = (os.environ.get("SFTP_HOST") or "").strip()
+          user = (os.environ.get("SFTP_USER") or "").strip()
+          pwd = os.environ.get("SFTP_PASSWORD") or ""
+          raw_port = (os.environ.get("SFTP_PORT") or "").strip()
           anchor = (os.environ.get("SFTP_REMOTE_PATH") or ".").rstrip("/")
           mode = (os.environ.get("MODE") or "probe").strip()
 
-          t = paramiko.Transport((host, port))
+          host = raw_host
+          for p in ("sftp://", "ssh://", "ftp://", "https://", "http://"):
+              if host.lower().startswith(p):
+                  host = host[len(p):]
+          host = host.strip("/").split("/")[0]
+          if "@" in host:
+              host = host.split("@", 1)[1]
+          if ":" in host and not raw_port:
+              host, _, raw_port = host.partition(":")
+
+          print("host shape: len=%d had_scheme=%s" % (len(raw_host), raw_host != host))
+          print("port secret set:", bool(raw_port))
+          try:
+              ip = socket.gethostbyname(host)
+              print("resolves: yes")
+          except Exception as e:
+              ip = None
+              print("resolves: no (%s)" % e)
+
+          candidates = []
+          if raw_port.isdigit():
+              candidates.append(int(raw_port))
+          for p in (22, 2222, 2200, 2022, 722):
+              if p not in candidates:
+                  candidates.append(p)
+
+          open_port = None
+          for p in candidates:
+              s = socket.socket()
+              s.settimeout(8)
+              try:
+                  s.connect((host, p))
+                  print("port %-5d OPEN" % p)
+                  if open_port is None:
+                      open_port = p
+              except Exception as e:
+                  print("port %-5d closed (%s)" % (p, type(e).__name__))
+              finally:
+                  s.close()
+
+          if open_port is None:
+              print("No reachable SSH port from this runner. Stopping.")
+              raise SystemExit(0)
+
+          t = paramiko.Transport((host, open_port))
           t.connect(username=user, password=pwd)
           sftp = paramiko.SFTPClient.from_transport(t)
+          print("connected on port", open_port)
 
           def listing(p):
               try:
@@ -76,8 +121,7 @@ jobs:
               print("FOUND %-58s %d bytes" % (rel, st.st_size))
               with sftp.open(full, "rb") as fh:
                   data = fh.read().decode("utf-8")
-              hits = [(old in data) for old, _ in edits]
-              print("      text matches:", hits)
+              print("      text matches:", [(old in data) for old, _ in edits])
               if mode != "apply":
                   continue
               before = data
