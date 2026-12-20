@@ -515,6 +515,19 @@ h3{font-size:18px;line-height:1.2}
     <div class="btnrow"><button type="submit" class="btn btn--red" disabled>Submit PSA</button></div>
     <div role="status" aria-live="polite" class="ch-msg"></div>
   </form>
+  <form class="regform" id="ch-hours">
+    <h3>Report other volunteer service hours</h3>
+    <div class="fld"><label for="h-email">Registered email</label><input type="email" required id="h-email" name="email" autocomplete="email"></div>
+    <div class="fld"><label for="h-id">Membership ID</label><input required id="h-id" name="member_id" pattern="PSA-[A-Z0-9]{6}"></div>
+    <div class="fld"><label for="h-org">Organization or club</label><input id="h-org" name="org_name" required></div>
+    <div class="row2"><div class="fld"><label for="h-date">Date of service</label><input type="date" required id="h-date" name="worked_on"></div><div class="fld"><label for="h-hrs">Hours claimed</label><input type="number" required min=".25" step=".25" max="1000" id="h-hrs" name="hours_claimed"></div></div>
+    <div class="fld"><label for="h-act">What you did</label><textarea required id="h-act" name="activity" rows="3" maxlength="500"></textarea></div>
+    <div class="fld"><label for="h-verifier">Supervisor or verifier name (optional)</label><input id="h-verifier" name="verifier_name"></div>
+    <div class="fld"><label for="h-vemail">Verifier email (optional)</label><input id="h-vemail" name="verifier_email" type="email"><span class="hint">If provided, PSA will email the verifier to confirm your reported hours.</span></div>
+    <div class="fld"><label for="h-evidence">Evidence link (optional)</label><input type="url" id="h-evidence" name="evidence_url"></div>
+    <div class="btnrow"><button type="submit" class="btn btn--red">Report hours</button></div>
+    <div role="status" aria-live="polite" class="ch-msg"></div>
+  </form>
   <p class="note">Need help with your membership, permission, logo or volunteer hours? Email <a href="mailto:info@psa.sipaf.org">info@psa.sipaf.org</a>. Hours are credited after review, not just for submitting a link.</p>
 </section>
       </div><!-- /panels -->
@@ -643,7 +656,10 @@ h3{font-size:18px;line-height:1.2}
           if(!j||!j.ok){ rSay((j&&j.error)||'Something went wrong. Please try again.',true); return; }
           if(j.already){ rSay('You are already on the roster with that email. Your member ID is '+j.member_id+'.'); document.getElementById('r-next').hidden=false; return; }
           rf.reset(); rTeen.hidden=true; document.getElementById('r-next').hidden=false;
-          rSay(j.guardian?'You are almost in. We just emailed your parent or guardian a permission form. Your member ID is '+j.member_id+'. Check your email too.':'You are on the roster. Your member ID is '+j.member_id+'. Check your email for next steps.');
+          var msg=j.guardian?(j.guardian_request_sent===false?'Registration saved. We could not confirm delivery of the guardian permission email; contact info@psa.sipaf.org.':'You are almost in. Check the guardian permission email.'):'You are on the roster.';
+          msg+=' Your member ID is '+j.member_id+'.';
+          msg+=j.welcome_email_sent===false?' We could not confirm your welcome email; keep this ID and contact PSA if needed.':' Check your email for next steps.';
+          rSay(msg);
         })
         .catch(function(){ rGo.disabled=false; rGo.textContent='Get on the air'; rSay('We could not reach the server. Check your connection and try again.',true); });
     });
@@ -680,20 +696,20 @@ h3{font-size:18px;line-height:1.2}
   function routeChallenge(){if(location.hash==='#/challenge'||location.hash==='#challenge')show('p6',false);}
   window.addEventListener('hashchange',routeChallenge);
   routeChallenge();
-  chForms.forEach(function(f){
+  chForms.concat([document.getElementById("ch-hours")]).forEach(function(f){
     f.addEventListener('submit',function(e){
-      e.preventDefault(); if(!bc)return;
+      e.preventDefault(); if(f.id!=="ch-hours"&&!bc)return;
       var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim();});
-      var action=f.id==='ch-accept'?'accept':'submit', msg=f.querySelector('.ch-msg'), btn=f.querySelector('button[type=submit]');
+      var action=f.id==='ch-accept'?'accept':f.id==='ch-hours'?'hours':'submit', msg=f.querySelector('.ch-msg'), btn=f.querySelector('button[type=submit]');
       function say(t,bad){msg.textContent=t;msg.className='ch-msg regmsg'+(bad?' bad':'');}
       if(!/^PSA-[A-Z0-9]{6}$/.test(d.member_id)){say('Enter the membership ID from your welcome email.',true);return;}
       if(action==='accept'&&!d.c1&&!d.c2){say('Choose at least one awareness topic.',true);return;}
       if(action==='submit'&&!/^https:\/\/\S+/i.test(d.post_url)){say('Enter the full link beginning with https://.',true);return;}
-      d.broadcast_no=bc.broadcast_no;
+      if(action!=="hours")d.broadcast_no=bc.broadcast_no; else d.source="activity";
       btn.disabled=true;say('Sending…');
       fetch(api+action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)})
         .then(function(r){return r.json().then(function(j){if(!r.ok||!j||!j.ok)throw new Error(j&&j.error||'The request was not accepted.'); return j;});})
-        .then(function(){say(action==='accept'?'Challenge accepted. Watch for your confirmation email.':'Your PSA was received for review. Thank you for speaking up.');f.reset();})
+        .then(function(){say(action==='accept'?'Challenge accepted. Watch for your confirmation email.':action==='hours'?'Your hours claim was received for review.':'Your PSA was received for review. Thank you for speaking up.');f.reset();})
         .catch(function(err){say(err.message==='Failed to fetch'?'Could not reach the server. Please try again.':err.message,true);})
         .finally(function(){btn.disabled=false;});
     });
