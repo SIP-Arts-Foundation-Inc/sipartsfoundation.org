@@ -316,7 +316,7 @@ h3{font-size:18px;line-height:1.2}
     <div class="step"><div class="step__n">Step 01 · Start of month</div><div class="step__b"><h3>The prompt drops</h3><p>We release awareness prompts on disability and mental health. You pick what to say about it and how to say it.</p></div></div>
     <div class="step"><div class="step__n">Step 02 · During the month</div><div class="step__b"><h3>You make the reel</h3><p>Research it, script it, record it, edit it. Working behind the camera counts every bit as much as being in front of it.</p></div></div>
     <div class="step"><div class="step__n">Step 03 · Post and submit</div><div class="step__b"><h3>Put it on the air</h3><p>Publish on Instagram, tag the account, include your PSA name and logo, then send us the link through this site.</p></div></div>
-    <div class="step"><div class="step__n">Step 04 · Start of next month</div><div class="step__b"><h3>Recognition</h3><p>Two winners are announced, hours are approved for everyone whose submission was approved, and the next prompts go up.</p></div></div>
+    <div class="step"><div class="step__n">Step 04 · Start of next month</div><div class="step__b"><h3>Recognition</h3><p>New prompts go up. Independent reviewers have five days to confirm content, documented hours and deadline reach. One winner per awareness topic is selected from verified reach after that window.</p></div></div>
   </div>
   <div class="cols">
     <div class="monitor">
@@ -428,13 +428,13 @@ h3{font-size:18px;line-height:1.2}
   </div>
   <div class="cols">
     <div class="monitor">
-      <div class="monitor__hd"><span>Volunteer verification</span><span>On request</span></div>
-      <p style="margin:0;font-size:calc(15px * var(--text-scale))">SIP Arts Foundation issues official service verification letters and certificates for approved hours. Whether a school, scholarship or outside organisation accepts them is up to that organisation and its own requirements, so check with them first.</p>
+      <div class="monitor__hd"><span>Volunteer verification</span><span>Automatic</span></div>
+      <p style="margin:0;font-size:calc(15px * var(--text-scale))">SIP Arts Foundation automatically emails an official service verification letter when approved hours change. You can also <a href="/selfadvocacy/api/members/request-letter">request your current letter</a>. Whether a school, scholarship or outside organisation accepts them is up to that organisation and its own requirements, so check with them first.</p>
     </div>
     <div class="monitor">
       <div class="monitor__hd"><span>Recognised every month</span><span>Not just winners</span></div>
       <ul class="ticks">
-        <li>Two monthly winners, and you may win in consecutive months.</li>
+        <li>One winner per awareness topic when eligible reach is verified. Ties go to the earlier submission, then membership ID. You may win in consecutive months.</li>
         <li>Participation milestones and membership anniversaries.</li>
         <li>Volunteer service milestones.</li>
         <li>Creative advocacy spotlights and community impact.</li>
@@ -506,12 +506,19 @@ h3{font-size:18px;line-height:1.2}
     <div class="btnrow"><button type="submit" class="btn btn--red" disabled>Accept challenge</button></div>
     <div role="status" aria-live="polite" class="ch-msg"></div>
   </form>
+  <div class="monitor"><div class="monitor__hd"><span>Competition results</span><span>Confirmed reach</span></div><p id="competition-results" aria-live="polite">Loading confirmed results…</p></div>
   <form class="regform" id="ch-submit">
     <h3>Submit your completed PSA</h3>
     <div class="fld"><label for="s-email">Registered email</label><input type="email" required id="s-email" name="email" autocomplete="email"></div>
     <div class="fld"><label for="s-id">Membership ID</label><input required id="s-id" name="member_id" pattern="PSA-[A-Z0-9]{6}" placeholder="PSA-XXXXXX"></div>
     <fieldset><legend>Challenge completed</legend><label class="opt"><input type="radio" name="challenge" value="c1" required> Disability awareness</label><label class="opt"><input type="radio" name="challenge" value="c2" required> Mental health awareness</label></fieldset>
-    <div class="fld"><label for="s-url">Public link to your PSA</label><input type="url" required id="s-url" name="post_url" placeholder="https://…"></div>
+    <div class="fld"><label for="s-url">Public Instagram post or Reel link</label><input type="url" required id="s-url" name="post_url" placeholder="https://www.instagram.com/reel/…"></div>
+    <div class="fld"><label for="s-hours">Documented volunteer hours for this PSA (0–6)</label><input id="s-hours" name="competition_hours" type="number" min="0" max="6" step=".01" required><span class="hint">Enter only your own actual service time.</span></div>
+    <div class="fld"><label for="s-reviewer">Independent reviewer name</label><input id="s-reviewer" name="competition_verifier_name" required maxlength="120"></div>
+    <div class="fld"><label for="s-reviewer-email">Independent reviewer email</label><input type="email" id="s-reviewer-email" name="competition_verifier_email" required><span class="hint">Choose someone who can independently check the PSA, service log and actual Instagram Insights at the deadline. They will receive the review link after the deadline; never share your Instagram password.</span></div>
+    <label class="opt"><input name="competition_attest" type="checkbox" value="yes" required> I authorize PSA to send my public post, PSA name and documented service hours to this independent reviewer. I will give them the evidence needed to check my entry.</label>
+    <label class="opt"><input name="competition_publish" type="checkbox" value="yes"> Adult entrants only: if I win, PSA may announce my PSA display name (not my legal name). Otherwise I will be notified privately.</label>
+    <p class="note">The competition uses independently attested Instagram accounts reached at the submission deadline. No confirmed reach means no competition score; approved hours still count. Review opens after close for five days.</p>
     <div class="btnrow"><button type="submit" class="btn btn--red" disabled>Submit PSA</button></div>
     <div role="status" aria-live="polite" class="ch-msg"></div>
   </form>
@@ -528,7 +535,7 @@ h3{font-size:18px;line-height:1.2}
     <div class="btnrow"><button type="submit" class="btn btn--red">Report hours</button></div>
     <div role="status" aria-live="polite" class="ch-msg"></div>
   </form>
-  <p class="note">Need another email confirmation link? <a href="/selfadvocacy/api/members/resend-activation">Request one here</a>. Need help with permission, logo or volunteer hours? Email <a href="mailto:info@psa.sipaf.org">info@psa.sipaf.org</a>. Hours are credited after independent verification or approved content review, not just for submitting a link.</p>
+  <p class="note"><a href="/selfadvocacy/api/members/request-letter">Request your official volunteer verification letter</a>. Need another email confirmation link? <a href="/selfadvocacy/api/members/resend-activation">Request one here</a>. Need help with permission, logo or volunteer hours? Email <a href="mailto:info@psa.sipaf.org">info@psa.sipaf.org</a>. Hours are credited after independent verification or approved content review, not just for submitting a link.</p>
 </section>
       </div><!-- /panels -->
 
@@ -696,6 +703,7 @@ h3{font-size:18px;line-height:1.2}
   function routeChallenge(){if(location.hash==='#/challenge'||location.hash==='#challenge')show('p6',false);}
   window.addEventListener('hashchange',routeChallenge);
   routeChallenge();
+  fetch(api+'competition-results',{headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw new Error('Unavailable');return r.json();}).then(function(list){var el=document.getElementById('competition-results');if(!Array.isArray(list)||!list.length){el.textContent='No competition results have been finalized yet.';return;}el.textContent='';list.forEach(function(x){var p=document.createElement('p');p.textContent=x.month_label+' · '+(x.challenge==='c1'?'Disability awareness':'Mental health awareness')+': '+(x.winner_selected?(x.winner_name||'Winner notified privately'):'No eligible verified reach');el.appendChild(p);});}).catch(function(){document.getElementById('competition-results').textContent='Results are temporarily unavailable. Check back soon.';});
   chForms.concat([document.getElementById("ch-hours")]).forEach(function(f){
     f.addEventListener('submit',function(e){
       e.preventDefault(); if(f.id!=="ch-hours"&&!bc)return;
