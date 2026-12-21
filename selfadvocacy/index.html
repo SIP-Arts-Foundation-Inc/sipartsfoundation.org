@@ -467,7 +467,7 @@ h3{font-size:18px;line-height:1.2}
   <div class="stack">
     <span class="eyebrow">Member start here</span>
     <h2>Monthly challenge hub</h2>
-    <p class="lede">Show up. Skill up. Speak up. Your onboarding, monthly awareness prompts and PSA submission are all here.</p>
+    <p class="lede">Show up. Skill up. Speak up. Your onboarding, monthly awareness prompts and PSA submission are all here.</p><div class="btnrow"><a class="btn btn--red" href="/selfadvocacy/api/members/campaign-kit">Monthly campaign and meeting guide</a><a class="btn" href="/selfadvocacy/api/members/leadership">Volunteer for leadership</a><a class="btn" href="/selfadvocacy/api/members/my-hours">My volunteer hours</a></div>
   </div>
   <div class="cols">
     <div class="monitor">
@@ -524,6 +524,7 @@ h3{font-size:18px;line-height:1.2}
   </form>
   <form class="regform" id="ch-hours">
     <h3>Report other volunteer service hours</h3>
+    <div class="fld"><label for="h-source">Service category</label><select id="h-source" name="source" required><option value="activity">Other volunteer service</option><option value="leadership">Leadership and meeting preparation</option><option value="meetup_service">Meetup and club service</option><option value="promotion">Promotion and recruitment</option><option value="accessibility">Accessibility and content</option><option value="policy_education">Disability / mental health policy education</option><option value="policy_public_comment">Administrative public comments</option><option value="policy_legislative">Legislative advocacy — separately tracked</option><option value="artists">Artists on a Mission</option></select></div>
     <div class="fld"><label for="h-email">Registered email</label><input type="email" required id="h-email" name="email" autocomplete="email"></div>
     <div class="fld"><label for="h-id">Membership ID</label><input required id="h-id" name="member_id" pattern="PSA-[A-Z0-9]{6}"></div>
     <div class="fld"><label for="h-org">Organization or club</label><input id="h-org" name="org_name" required></div>
@@ -531,8 +532,8 @@ h3{font-size:18px;line-height:1.2}
     <div class="fld"><label for="h-act">What you did</label><textarea required id="h-act" name="activity" rows="3" maxlength="500"></textarea></div>
     <div class="fld"><label for="h-verifier">Independent verifier name</label><input id="h-verifier" name="verifier_name" required></div>
     <div class="fld"><label for="h-vemail">Independent verifier email</label><input id="h-vemail" name="verifier_email" type="email" required><span class="hint">PSA automatically emails your independent verifier. Once confirmed, your hours are credited automatically.</span></div>
-    <div class="fld"><label for="h-evidence">Evidence link (optional)</label><input type="url" id="h-evidence" name="evidence_url"></div>
-    <div class="btnrow"><button type="submit" class="btn btn--red">Report hours</button></div>
+    <div class="fld"><label for="h-evidence">Evidence link (required for policy activities)</label><input type="url" id="h-evidence" name="evidence_url"></div>
+    <label class="opt"><input type="checkbox" name="service_attest" value="yes" required> I report only my actual completed service, not candidate campaigning or time already credited.</label><div class="btnrow"><button type="submit" class="btn btn--red">Report hours</button></div>
     <div role="status" aria-live="polite" class="ch-msg"></div>
   </form>
   <p class="note"><a href="/selfadvocacy/api/members/request-letter">Request your official volunteer verification letter</a>. Need another email confirmation link? <a href="/selfadvocacy/api/members/resend-activation">Request one here</a>. Need help with permission, logo or volunteer hours? Email <a href="mailto:info@psa.sipaf.org">info@psa.sipaf.org</a>. Hours are credited after independent verification or approved content review, not just for submitting a link.</p>
@@ -713,7 +714,7 @@ h3{font-size:18px;line-height:1.2}
       if(!/^PSA-[A-Z0-9]{6}$/.test(d.member_id)){say('Enter the membership ID from your welcome email.',true);return;}
       if(action==='accept'&&!d.c1&&!d.c2){say('Choose at least one awareness topic.',true);return;}
       if(action==='submit'&&!/^https:\/\/\S+/i.test(d.post_url)){say('Enter the full link beginning with https://.',true);return;}
-      if(action!=="hours")d.broadcast_no=bc.broadcast_no; else d.source="activity";
+      if(action!=="hours")d.broadcast_no=bc.broadcast_no; else d.source=d.source||"activity";
       btn.disabled=true;say('Sending…');
       fetch(api+action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)})
         .then(function(r){return r.json().then(function(j){if(!r.ok||!j||!j.ok)throw new Error(j&&j.error||'The request was not accepted.'); return j;});})
