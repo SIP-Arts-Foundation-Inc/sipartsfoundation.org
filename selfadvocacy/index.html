@@ -217,6 +217,8 @@ h3{font-size:18px;line-height:1.2}
 .regform .row2{display:grid;gap:var(--s4);grid-template-columns:1fr}
 @media(min-width:620px){.regform .row2{grid-template-columns:2fr 1fr}}
 .regform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.regform.is-done>*:not(#regTitle):not(#r-msg):not(#r-next){display:none}
+#r-next:not([hidden]){display:flex;flex-direction:column;align-items:flex-start;gap:var(--s4)}
 .regmsg{border:3px solid var(--ink);border-left-width:12px;padding:12px 14px;background:#fff;font-weight:600}
 .regmsg.bad{border-color:var(--red-text);color:var(--red-text)}
 .note{font-size:13px;color:var(--ink-muted)}
@@ -384,7 +386,7 @@ h3{font-size:18px;line-height:1.2}
   </div>
   <p class="note">Free and open in all 50 states. Teens 13 to 17 join with a parent or guardian's permission. Adults 18 to 99 join on their own. Adults can also join the <a href="https://www.meetup.com/psa-volunteer-advocates/">PSA Volunteer Club</a> online meetups.</p>
   <form class="regform" id="regform" hidden novalidate>
-    <h3 id="regTitle" style="font-size:24px;margin:0">Register as an individual</h3>
+    <h3 id="regTitle" tabindex="-1" style="font-size:24px;margin:0">Register as an individual</h3>
     <input type="hidden" name="member_type" id="r-type" value="individual">
     <div class="hp" aria-hidden="true"><label for="r-web">Leave this blank</label><input id="r-web" name="website" tabindex="-1" autocomplete="off"></div>
     <fieldset>
@@ -409,7 +411,7 @@ h3{font-size:18px;line-height:1.2}
     <label class="opt"><input type="checkbox" name="agree" value="yes"> I will show every person with dignity and respect. Inform and educate, never humiliate.</label>
     <div class="btnrow"><button class="btn btn--red" type="submit" id="r-go">Get on the air</button></div>
     <div id="r-msg" role="status" aria-live="polite"></div>
-    <div id="r-next" hidden><button class="btn" type="button" data-go="p6">Open the onboarding and challenge hub</button></div>
+    <div id="r-next" hidden><p class="note" style="margin:0">No email after a few minutes? Check your spam folder. After a day, you can <a href="/selfadvocacy/api/members/resend-activation">request a new confirmation link</a>.</p><button class="btn" type="button" data-go="p6">Look around the challenge hub</button></div>
   </form>
 </section>
 
@@ -634,13 +636,19 @@ h3{font-size:18px;line-height:1.2}
     var rType=document.getElementById('r-type'), rTitle=document.getElementById('regTitle'), rPsaL=document.getElementById('r-psaL'),
         rTeen=document.getElementById('r-teen'), rMsg=document.getElementById('r-msg'), rGo=document.getElementById('r-go');
     function rSay(t,bad){ rMsg.innerHTML=t?'<div class="regmsg'+(bad?' bad':'')+'"></div>':''; if(t)rMsg.firstChild.textContent=t; }
+    /* Once a registration is saved, swap the form for the confirmation so it never looks like a second signup. */
+    function rDone(title,text){
+      rf.classList.add('is-done'); rTitle.textContent=title; rSay(text);
+      document.getElementById('r-next').hidden=false;
+      rf.scrollIntoView({block:'start'}); rTitle.focus({preventScroll:true});
+    }
     [].slice.call(document.querySelectorAll('[data-join]')).forEach(function(b){
       b.addEventListener('click',function(){
         var club=b.getAttribute('data-join')==='club';
         rType.value=club?'club':'individual';
         rTitle.textContent=club?'Start a club':'Register as an individual';
         rPsaL.textContent=club?'Your club name':'Your PSA name';
-        rf.hidden=false; rSay(''); document.getElementById('r-next').hidden=true;
+        rf.classList.remove('is-done'); rf.hidden=false; rSay(''); document.getElementById('r-next').hidden=true;
         rf.scrollIntoView({block:'start',behavior:body.classList.contains('motion-on')?'smooth':'auto'});
         setTimeout(function(){ var a=rf.querySelector('input[name=age_group]'); if(a)a.focus(); },50);
       });
@@ -662,12 +670,13 @@ h3{font-size:18px;line-height:1.2}
         .then(function(j){
           rGo.disabled=false; rGo.textContent='Get on the air';
           if(!j||!j.ok){ rSay((j&&j.error)||'Something went wrong. Please try again.',true); return; }
-          if(j.already){ rSay('That email may already be on the roster. Check your onboarding email for your secure next steps.'); document.getElementById('r-next').hidden=false; return; }
-          rf.reset(); rTeen.hidden=true; document.getElementById('r-next').hidden=false;
+          if(j.already){ rDone('Check your email','That email may already be on the roster, so you do not need to register again. Check your onboarding email for your secure next steps.'); return; }
+          rf.reset(); rTeen.hidden=true;
           var msg=j.guardian?(j.guardian_request_sent===false?'Registration saved. We could not confirm delivery of the guardian permission email. The system will attempt a follow-up.':'You are almost in. Check the guardian permission email.'):'Registration saved. Check your email for the confirmation link to activate your membership automatically.';
           msg+=' Your member ID is '+j.member_id+'.';
           msg+=j.welcome_email_sent===false?' We could not confirm your welcome email; keep this ID and contact PSA if needed.':' Check your email for next steps.';
-          rSay(msg);
+          msg+=' You do not need to register again.';
+          rDone('Your registration is saved',msg);
         })
         .catch(function(){ rGo.disabled=false; rGo.textContent='Get on the air'; rSay('We could not reach the server. Check your connection and try again.',true); });
     });
