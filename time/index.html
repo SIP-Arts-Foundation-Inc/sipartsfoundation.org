@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>See it in your time | SIP Arts Foundation</title>
+<meta name="description" content="See when an online event starts where you live.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{--navy:#0B2C5C;--teal-dk:#0A7C87;--cream:#FAF6EC;--paper:#FDFBF5;--ink:#14243D;--line:#E3DAC7;--field:#fff}
+@media (prefers-color-scheme:dark){:root{--navy:#fff;--teal-dk:#4FD1DC;--cream:#0E1B2E;--paper:#15263F;--ink:#EAF0F8;--line:#2A3E5C;--field:#0E1B2E;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:1.2rem/1.7 'Nunito',system-ui,sans-serif;text-align:left}
+main{max-width:36rem;margin:0 auto;padding:2rem 1.25rem 3rem}
+h1{font:400 2rem/1.2 'Anton',Impact,sans-serif;color:var(--navy);margin:0 0 1rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1.4rem}
+.day{font-weight:700;margin:0}
+.big{font-weight:800;font-size:2.4rem;line-height:1.2;color:var(--navy);margin:.2rem 0}
+.zone{margin:0}
+.btn{display:inline-block;background:#0A7C87;color:#fff;font:700 1.1rem 'Nunito',sans-serif;text-decoration:none;border:0;border-radius:999px;padding:.8rem 1.4rem;margin:.4rem .5rem .4rem 0;cursor:pointer}
+label{display:block;font-weight:700;margin-top:1.6rem}
+select{font:inherit;color:inherit;background:var(--field);border:2px solid var(--teal-dk);border-radius:10px;padding:.6rem;width:100%}
+a{color:var(--teal-dk)}
+:focus-visible{outline:3px solid #0E9AA7;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title">See it in your time</h1>
+<div id="ok" hidden>
+  <div class="card" aria-live="polite">
+    <p class="day" id="day"></p>
+    <p class="big" id="big"></p>
+    <p class="zone" id="zone"></p>
+  </div>
+  <p id="more"></p>
+  <h2 style="font-size:1.3rem;margin-bottom:.3rem">Add it to your calendar</h2>
+  <p><a class="btn" id="gcal" target="_blank" rel="noopener">Google Calendar</a><button class="btn" id="ics" type="button">Apple or Outlook</button></p>
+  <label for="tz">Not your time zone? Pick yours.</label>
+  <select id="tz"></select>
+</div>
+<p id="bad" hidden>We could not read this link. Please email <a href="mailto:info@sipartsfoundation.org">info@sipartsfoundation.org</a>. We will tell you the time.</p>
+<noscript><p>This page needs JavaScript. The time in your email is Central Time.</p></noscript>
+<p><a href="/events/">See all events</a></p>
+</main>
+<script>
+/* Shows one event time in the reader's own time zone.
+   ?s=pi | psa-sunday | psa-15   repeating online events, always the next date
+   ?d=2027-01-16&t=15:00         any other event, given in Central Time */
+(function(){
+  var SERIES={
+    'pi':{title:'Perfectly Imperfect Arts',h:15,m:0,day:function(y,mo){return nth(y,mo,6,3);},more:'Your Zoom link is in your sign-up email. It is the same link every month.'},
+    'psa-sunday':{title:'PSA Volunteer Club meetup',h:16,m:0,day:function(y,mo){return nth(y,mo,0,1);},more:'This meetup is for adults 18 and older. Check <a href="https://www.meetup.com/psa-volunteer-advocates/">our Meetup page</a> for the link to join.'},
+    'psa-15':{title:'PSA Volunteer Club meetup',h:18,m:0,day:function(){return 15;},more:'This meetup is for adults 18 and older. Check <a href="https://www.meetup.com/psa-volunteer-advocates/">our Meetup page</a> for the link to join.'}
+  };
+  function nth(y,mo,dow,n){var f=new Date(Date.UTC(y,mo,1)).getUTCDay();return 1+((dow-f+7)%7)+7*(n-1);}
+  function part(d,tz,o){o.timeZone=tz;return new Intl.DateTimeFormat('en-US',o).format(d);}
+  function central(y,mo,d,h,m){
+    for(var off=5;off<=6;off++){var t=new Date(Date.UTC(y,mo,d,h+off,m));
+      if(Number(part(t,'America/Chicago',{hour:'numeric',hourCycle:'h23'}))===h)return t;}
+    return null;
+  }
+  var qs=new URLSearchParams(location.search),s=SERIES[qs.get('s')],start=null,now=new Date();
+  if(s){
+    var y=now.getUTCFullYear(),mo=now.getUTCMonth()-1;
+    for(var i=0;i<4&&!start;i++){var yy=y+Math.floor((mo+i)/12),mm=((mo+i)%12+12)%12;
+      var t=central(yy,mm,s.day(yy,mm),s.h,s.m);if(t&&t.getTime()+3600000>now.getTime())start=t;}
+  }else{
+    var d=/^(\d{4})-(\d{2})-(\d{2})$/.exec(qs.get('d')||''),c=/^(\d{1,2}):(\d{2})$/.exec(qs.get('t')||'');
+    if(d&&c&&+d[2]>=1&&+d[2]<=12&&+d[3]>=1&&+d[3]<=31&&+c[1]<24&&+c[2]<60)start=central(+d[1],d[2]-1,+d[3],+c[1],+c[2]);
+  }
+  var $=function(id){return document.getElementById(id);};
+  if(!start){$('bad').hidden=false;return;}
+  var title=s?s.title:'SIP Arts Foundation online event',end=new Date(start.getTime()+3600000);
+  if(s)$('title').textContent=s.title;
+  if(s)$('more').innerHTML=s.more;
+  var mine='America/Chicago';try{mine=Intl.DateTimeFormat().resolvedOptions().timeZone||mine;}catch(e){}
+  var Z=[['America/New_York','Eastern'],['America/Chicago','Central'],['America/Denver','Mountain'],['America/Phoenix','Arizona'],['America/Los_Angeles','Pacific'],['America/Anchorage','Alaska'],['Pacific/Honolulu','Hawaii'],['America/Puerto_Rico','Puerto Rico']];
+  function name(tz){try{return new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'longGeneric'}).formatToParts(start).filter(function(p){return p.type==='timeZoneName';})[0].value;}catch(e){return tz.replace(/_/g,' ');}}
+  var sel=$('tz');sel.add(new Option('Where I am now: '+name(mine),mine));
+  Z.forEach(function(z){sel.add(new Option(z[1],z[0]));});
+  function show(){var tz=sel.value;
+    $('day').textContent=part(start,tz,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+    $('big').textContent=part(start,tz,{hour:'numeric',minute:'2-digit'});
+    $('zone').textContent=name(tz)+(sel.selectedIndex===0?'. This is your time.':'.');}
+  sel.addEventListener('change',show);show();$('ok').hidden=false;
+  function st(d){return d.toISOString().replace(/[-:]|\.\d{3}/g,'');}
+  $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+st(start)+'/'+st(end)+'&details='+encodeURIComponent('Online event from SIP Arts Foundation. Questions? info@sipartsfoundation.org');
+  $('ics').addEventListener('click',function(){
+    var b=new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SIP Arts Foundation//Events//EN','BEGIN:VEVENT','UID:'+st(start)+'-'+(qs.get('s')||'event')+'@sipartsfoundation.org','DTSTAMP:'+st(now),'DTSTART:'+st(start),'DTEND:'+st(end),'SUMMARY:'+title,'DESCRIPTION:Online event from SIP Arts Foundation. Questions? info@sipartsfoundation.org','END:VEVENT','END:VCALENDAR',''].join('\r\n')],{type:'text/calendar'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='event.ics';document.body.appendChild(a);a.click();a.remove();});
+})();
+</script>
+</body>
+</html>
