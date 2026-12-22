@@ -317,6 +317,8 @@ a { color: var(--teal-dk); }
 
       <div class="hp"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 
+      <p class="note">We save your time zone, so our emails show the right time for you.</p>
+
       <div class="cf-turnstile" data-sitekey="0x4AAAAAAFG1zN5i_gHrCd7s" data-theme="auto"></div>
 
       <p><button id="submit" type="submit">Send me the next date</button></p>
@@ -382,14 +384,33 @@ function piSessions(n, now) {
   return out;
 }
 
+var SIP_TZ = '';
+try { SIP_TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+
+/* The start of a session, shown in the visitor's own time zone. */
+function piLocal(iso) {
+  var p = iso.split('-').map(Number);
+  for (var off = 5; off <= 6; off++) {
+    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2], 15 + off));
+    if (Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', hourCycle: 'h23' }).format(d)) === 15) {
+      return new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric' }).format(d) + ' at ' +
+        new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZoneName: 'longGeneric' }).format(d);
+    }
+  }
+  return '';
+}
+
 (function () {
   try {
     var next = piSessions(1)[0];
     if (!next) return;
+    var mine = piLocal(next.iso);
+    if (!mine) return;
     document.getElementById('whenNote').textContent =
-      'Next session: ' + next.label + '. Register below and your confirmation email will have the Zoom link.';
+      'Next meeting: ' + mine + '. This is your time. Sign up below and we will email you the Zoom link.';
+    document.getElementById('whenTimes').textContent = 'Each meeting lasts about an hour.';
     document.getElementById('doneNote').textContent =
-      'Check your email for your confirmation. It has the Zoom link for ' + next.label + ', at 3:00 PM Central.';
+      'Check your email. We sent you the Zoom link. The next meeting is ' + mine + '. This is your time.';
   } catch (e) { /* leave the written copy in place */ }
 })();
 
@@ -422,6 +443,7 @@ function piSessions(n, now) {
       phone: form.phone.value.trim(),
       newsletter: form.newsletter.checked ? '1' : '',
       website: form.website.value,
+      tz: SIP_TZ,
       utm_source: new URLSearchParams(location.search).get('utm_source') || 'website',
       utm_medium: new URLSearchParams(location.search).get('utm_medium') || 'form',
       utm_campaign: new URLSearchParams(location.search).get('utm_campaign') || 'perfectly-imperfect'

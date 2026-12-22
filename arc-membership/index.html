@@ -451,6 +451,7 @@
       county_other: '',
       interests: interests,
       website: document.getElementById('aj-website').value,
+      tz: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })(),
       'cf-turnstile-response': token,
       utm_source: qs.get('utm_source') || qs.get('src') || 'website',
       utm_medium: qs.get('utm_medium') || qs.get('m') || 'form',
@@ -563,7 +564,7 @@
   $('ev-go').addEventListener('click', function () {
     var b = this; b.disabled = true; say('');
     fetch('/api/outreach/rsvp', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ rsvp: window.SIPEvent }) })
+      body: JSON.stringify({ rsvp: window.SIPEvent, tz: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })() }) })
       .then(function (r) { return r.json(); })
       .then(function (res) {
         if (res && res.ok) return done(res.already ? 'You are already registered for this one. See you there.' : 'You are registered. Your confirmation is in your email.');
