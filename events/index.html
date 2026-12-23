@@ -556,6 +556,7 @@
     </div>
 
     <p class="sc-foot">As an affiliate of The Arc of Illinois, our calendar carries statewide trainings and gatherings alongside everything we host, online and near the Metro East. <a href="https://www.thearcofil.org/events/" target="_blank" rel="noopener">See the full statewide calendar &#8599;</a></p>
+    <p class="sc-foot"><strong>PSA advocacy opportunities:</strong> <a href="https://www.goinghomeillinois.org/" target="_blank" rel="noopener">Going Home Coalition</a> &middot; <a href="https://www.thearcofil.org/about-us/programs/family-transition-project-2/" target="_blank" rel="noopener">REV UP Illinois</a>. Upcoming meetings appear here when announced by The Arc. Register through the organizer's event page; no SIP event registration is required. PSA members can <a href="/selfadvocacy/#/challenge">report independently verified service hours</a> after attending.</p>
     <p class="sc-foot">Hosting something Metro East families should know about? <a href="/events/submit/"><strong>Ask us to add your event</strong></a>.</p>
   </div>
 
@@ -590,7 +591,13 @@
     return hh+(mn==='00'?'':':'+mn)+' '+ap;}
   function dec(s){var t=document.createElement('textarea');t.innerHTML=s||'';return t.value;}
 
+  function isCoalitionTitle(title){
+    return /(?:\brev[\s-]*up\b|\bgoing\s+home\s+coalition\b)/i.test(String(title||''));
+  }
   function keepArc(e){
+    // Both PSA coalition partners are statewide opportunities, even when the
+    // organizer does not put "online" or "Zoom" in the event description.
+    if(isCoalitionTitle(e.title)) return true;
     var v=(e.venue&&e.venue.venue)?String(e.venue.venue):'';
     var blob=(v+' '+(e.title||'')+' '+(e.description||'')+' '
       +((e.categories||[]).map(function(c){return c.name||'';}).join(' '))+' '
@@ -640,7 +647,7 @@
       var link='', ru=regUrl(e);
       if(ru){
         link=e.kind==='arc'
-          ? '<a class="sc-link out" href="'+esc(ru)+'" target="_blank" rel="noopener">Details ↗</a>'
+          ? '<a class="sc-link out" href="'+esc(ru)+'" target="_blank" rel="noopener">'+(e.coalition?'External registration ↗':'Details ↗')+'</a>'
           : '<a class="sc-link" href="'+esc(ru)+'">Register</a>';
       }
       html+='<div class="sc-ev '+e.kind+'">'
@@ -711,7 +718,7 @@
       b.onclick=function(ev){ev.preventDefault();closeEvent();window.SIPSelectEvent(regOpt.value);};
     } else if(ru){
       b.hidden=false; b.href=ru;
-      b.textContent=e.kind==='arc'?'Details on The Arc ↗':'Register →';
+      b.textContent=e.coalition?'External registration ↗':(e.kind==='arc'?'Details on The Arc ↗':'Register →');
       if(e.kind==='arc'){b.target='_blank';b.rel='noopener';}else{b.removeAttribute('target');}
     } else if(window.SIPFindRegOption && window.SIPFindRegOption(e.date,e.title)){
       var opt=window.SIPFindRegOption(e.date,e.title);
@@ -751,8 +758,10 @@
       var sd=(e.start_date||'').split(' '), ed=(e.end_date||'').split(' ');
       if(!sd[0]) return;
       var tm=e.all_day?'All day':(t12(sd[1]?sd[1].slice(0,5):'')+(ed[1]?' to '+t12(ed[1].slice(0,5)):''));
+      var coalition=isCoalitionTitle(e.title), url=e.url||'';
+      if(coalition && !/^https:\/\//i.test(url)) url='https://www.thearcofil.org/events/';
       EVENTS.push({date:sd[0],title:dec(e.title),time:tm,place:dec((e.venue&&e.venue.venue)||'Online'),
-                   kind:'arc',url:e.url||'',note:''});
+                   kind:'arc',url:url,coalition:coalition,note:coalition?'Hosted by the coalition. Use the organizer’s event page to register. PSA members may report their actual, independently verified service time in the PSA Challenge Hub.':''});
     });
   }
   function addPi(){
