@@ -227,20 +227,28 @@ h3{font-size:18px;line-height:1.2}
   html{scroll-behavior:auto}
 }
 
-/* Installable Challenge Hub — mobile-first quick actions; existing tabs stay intact. */
-.psa-app-tools{border:2px solid var(--ink);border-radius:12px;padding:var(--s4);background:var(--page)}
-.psa-app-tools h3{margin:0 0 12px}
+/* PSA Canva Member Brand Kit: DAHdkLCZvYQ. Original broadcast palette and fonts. */
+.psa-app-tools{border:2px solid var(--ink);border-radius:12px;background:var(--page);overflow:hidden}
+.psa-app-banner{background:#181818;color:#fff;padding:var(--s5)}
+.psa-app-banner h3{font-family:var(--font-display);font-size:clamp(1.65rem,6vw,2.75rem);line-height:1.06;text-transform:uppercase;letter-spacing:-.02em;margin:0}
+.psa-app-banner h3 span{display:block}
+.psa-app-live{display:flex;align-items:center;gap:8px;color:#fff;font:700 .8rem var(--font-mono);letter-spacing:.08em;margin:0 0 12px;text-transform:uppercase}
+.psa-app-live:before{content:"";display:block;width:11px;height:11px;background:#DF0109;border-radius:100%}
+.psa-app-menu{background:#F6F6F6;padding:var(--s4)}
 .psa-app-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.psa-app-action{display:flex;flex-direction:column;gap:4px;align-items:flex-start;justify-content:center;min-height:78px;padding:12px;text-align:left;background:var(--recessed);border:2px solid var(--ink);border-radius:8px;color:var(--ink);font:700 1rem/1.3 var(--font-sans);text-decoration:none;cursor:pointer;overflow-wrap:anywhere}
-.psa-app-action small{font:400 .86rem/1.35 var(--font-sans);color:var(--ink-muted)}
-.psa-app-action:hover,.psa-app-action:focus-visible{border-color:var(--red-text)}
-.psa-app-action--primary{background:var(--red-text);border-color:var(--red-text);color:#fff}
-.psa-app-action--primary small{color:#fff}
+.psa-app-action{display:flex;flex-direction:column;gap:4px;align-items:flex-start;justify-content:center;min-height:78px;padding:12px;text-align:left;background:#fff;border:2px solid #181818;border-radius:6px;color:#181818;font:600 1rem/1.3 var(--font-sans);text-decoration:none;cursor:pointer;overflow-wrap:anywhere}
+.psa-app-action small{font:400 .86rem/1.35 var(--font-sans);color:#5A5A5A}
+.psa-app-action:hover,.psa-app-action:focus-visible{border-color:#DF0109}
+.psa-app-feature{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px;background:#fff;border:2px solid #181818;border-radius:6px}
+.psa-app-feature strong{display:block;font:600 1.25rem/1.3 var(--font-sans)}
+.psa-app-feature p{color:#5A5A5A;margin:4px 0 0;font-size:.9rem}
+.psa-app-feature button{background:#DF0109;color:#fff;min-height:44px;padding:10px 16px;border:2px solid #DF0109;border-radius:4px;font:600 1rem var(--font-sans);cursor:pointer}
+.psa-app-feature button:focus-visible{outline:3px solid #181818;outline-offset:2px}
 .psa-app-tools details{margin-top:12px}
 .psa-app-tools summary{cursor:pointer;font-weight:700;padding:10px 0}
 #psa-install[hidden],#psa-install-help[hidden]{display:none!important}
 #psa-install{margin:10px 0;min-height:44px}
-#ch-accept,#ch-submit,#ch-hours,#bc-state{scroll-margin-top:18px}
+#ch-accept,#ch-submit,#ch-hours,#psa-current-broadcast,#competition-results{scroll-margin-top:18px}
 @media(max-width:360px){.psa-app-grid{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:760px){.psa-app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(display-mode:standalone){
@@ -503,18 +511,27 @@ h3{font-size:18px;line-height:1.2}
   <div class="stack">
     <span class="eyebrow">Member start here</span>
     <h2>Monthly challenge hub</h2>
-    <p class="lede">Show up. Skill up. Speak up. Your onboarding, monthly awareness prompts and PSA submission are all here.</p><div class="btnrow"><a class="btn" href="/selfadvocacy/api/members/leadership">Volunteer for leadership</a></div>
+    <p class="lede">Show up. Skill up. Speak up. Your onboarding, monthly awareness prompts and PSA submission are all here.</p>
   </div>
   <section class="psa-app-tools" aria-labelledby="psa-app-heading">
-    <h3 id="psa-app-heading">Quick actions</h3>
-    <div class="psa-app-grid">
-      <button type="button" class="psa-app-action psa-app-action--primary" data-psa-jump="ch-accept">Accept a challenge<small>Choose this month's topic</small></button>
-      <button type="button" class="psa-app-action" data-psa-jump="ch-submit">Submit your PSA<small>Share your completed advocacy post</small></button>
-      <button type="button" class="psa-app-action" data-psa-jump="ch-hours">Report hours<small>Meetings, policy education and other service</small></button>
-      <a class="psa-app-action" href="/selfadvocacy/api/members/my-hours">My volunteer hours<small>View your existing record</small></a>
-      <a class="psa-app-action" href="/events/" target="_blank" rel="noopener noreferrer">Advocacy calendar<small>Going Home Coalition, REV UP and other events (opens a new window)</small></a>
-      <a class="psa-app-action" href="/selfadvocacy/api/members/campaign-kit">Campaign kit<small>Monthly guidance and meetings</small></a>
+    <div class="psa-app-banner">
+      <p class="psa-app-live">On air · Member hub</p>
+      <h3 id="psa-app-heading"><span>Show up.</span><span>Skill up.</span><span>Speak up.</span></h3>
     </div>
+    <div class="psa-app-menu">
+      <div class="psa-app-grid">
+        <div class="psa-app-feature">
+          <div><strong>Monthly challenges</strong><p>Choose this month's awareness topic.</p></div>
+          <button type="button" data-psa-jump="psa-current-broadcast">View challenges</button>
+        </div>
+        <button type="button" class="psa-app-action" data-psa-jump="ch-submit">Submit a PSA<small>Share your completed advocacy post</small></button>
+        <button type="button" class="psa-app-action" data-psa-jump="ch-hours">Report volunteer hours<small>Meetings, policy education and other service</small></button>
+        <a class="psa-app-action" href="/selfadvocacy/api/members/my-hours">My verified hours<small>View your existing record</small></a>
+        <a class="psa-app-action" href="/events/" target="_blank" rel="noopener noreferrer">Advocacy events<small>Going Home Coalition, REV UP and more (opens a new window)</small></a>
+        <a class="psa-app-action" href="/selfadvocacy/api/members/campaign-kit">Campaign kits<small>Monthly guidance and meetings</small></a>
+        <a class="psa-app-action" href="/selfadvocacy/api/members/leadership">Leadership opportunities<small>Volunteer to lead</small></a>
+        <button type="button" class="psa-app-action" data-psa-jump="competition-results">Competition results<small>View verified results</small></button>
+      </div>
     <button id="psa-install" type="button" class="btn btn--red" hidden>Install PSA Hub</button>
     <details id="psa-install-help" class="psa-install-help">
       <summary>Install PSA Hub on your phone</summary>
@@ -522,6 +539,7 @@ h3{font-size:18px;line-height:1.2}
       <p>iPhone: open this page in Safari, tap Share, then Add to Home Screen. If offered, turn on Open as Web App.</p>
       <p>Use your existing membership email and ID. You don't need to register again. An internet connection is required to check and submit your hours.</p>
     </details>
+    </div>
   </section>
   <div class="cols">
     <div class="monitor">
@@ -535,11 +553,12 @@ h3{font-size:18px;line-height:1.2}
       <div class="btnrow"><button class="btn" type="button" data-go="p3">Registration and permission</button></div>
     </div>
   </div>
-  <div class="monitor">
+  <div class="monitor" id="psa-current-broadcast">
     <div class="monitor__hd"><span id="bc-label">Current broadcast</span><span id="bc-deadline"></span></div>
     <div id="bc-state" role="status" aria-live="polite">Loading this month's awareness challenges…</div>
     <ol class="ticks" id="bc-topics" hidden><li><strong>Disability awareness:</strong> <span id="bc-c1"></span></li><li><strong>Mental health awareness:</strong> <span id="bc-c2"></span></li></ol>
     <button class="btn" type="button" id="bc-retry" hidden>Try again</button>
+    <button class="btn" type="button" data-psa-jump="ch-accept">Go to challenge acceptance</button>
   </div>
   <div class="monitor">
     <div class="monitor__hd"><span>Before you submit</span></div>

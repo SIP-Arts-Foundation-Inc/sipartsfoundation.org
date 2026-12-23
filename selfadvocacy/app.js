@@ -29,7 +29,7 @@
     button.addEventListener('click', function(){
       var target=document.getElementById(button.getAttribute('data-psa-jump'));
       if (!target) return;
-      var focus=target.querySelector('h3, h2, input, button') || target;
+      var focus=target.querySelector('h3, h2') || target;
       if (!focus.matches('input,button,a,[tabindex]')) focus.setAttribute('tabindex','-1');
       target.scrollIntoView({block:'start', behavior:'auto'});
       focus.focus({preventScroll:true});
