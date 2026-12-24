@@ -97,28 +97,70 @@ jobs:
           print("sites beside this one:", listing(domains_dir))
 
           EDITS = {
-            "southernilpathways.com/public_html/signup/embed.html": [
-              ('<div class="field full"><label for="county">County</label>\n<select id="county" name="county" required aria-describedby="county-err">\n<option value="">Choose your county</option>\n<option>Madison</option><option>St. Clair</option><option>Monroe</option><option>Clinton</option><option>Bond</option><option>Calhoun</option><option>Jersey</option><option>Macoupin</option><option>Jackson</option><option>Other / Outside service area</option>\n</select><p class="error-text" id="county-err" role="alert"></p></div>\n<div class="field full" id="county-other-wrap" hidden><label for="county_other">Which county? <span>(optional)</span></label><input type="text" id="county_other" name="county_other" maxlength="60"></div>',
-               '<div class="field full"><label for="zip">ZIP code</label>\n<input type="text" id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required aria-describedby="zip-err">\n<p class="error-text" id="zip-err" role="alert"></p></div>'),
-              ('var county = $("county"), otherWrap = $("county-other-wrap");\n\n  county.addEventListener("change", function(){\n    otherWrap.hidden = county.value !== "Other / Outside service area";\n  });\n\n  ',
-               'var zip = $("zip");\n\n  '),
-              ('county: "Please choose your county.",',
-               'zip: "Please add your 5 digit ZIP code.",'),
-              ('if (!county.value) { setError("county", MESSAGES.county); ok = false; firstBad = firstBad || county; } else setError("county", "");',
-               'if (!/^[0-9]{5}$/.test(zip.value.trim())) { setError("zip", MESSAGES.zip); ok = false; firstBad = firstBad || zip; } else setError("zip", "");'),
-              ('      county: county.value,\n      county_other: $("county_other").value.trim(),',
-               '      zip: zip.value.trim(),'),
-              ('if (code === "county") setError("county", MESSAGES.county);',
-               'if (code === "zip") setError("zip", MESSAGES.zip);'),
-              ('so we can count your binder for your county.',
-               'so we can count your binder for your area.'),
+            'southernilpathways.com/public_html/disability/about/index.html': [
+              ('Neurodivergent people, people with disabilities, and their families deserve information they can understand, opportunities to build their own advocacy skills, and meaningful connection to their communities.',
+               'Neurodivergent people, people with disabilities, and their families deserve facts they can understand. They deserve a chance to learn to speak up. They deserve to feel part of their community.'),
+              ('We serve Southwestern Illinois through every stage of life, welcoming individuals, parents, siblings, caregivers, and other people in a person’s support network.',
+               'We serve Southwestern Illinois at every stage of life. We welcome people with disabilities, parents, siblings, caregivers, and anyone who supports them.'),
+              ('We start by listening. Together, we identify the question that matters most right now, explore options, and decide on a practical next step.',
+               'First, we listen. Then we work with you to find the question that matters most right now. We look at your choices and pick a next step you can take.'),
+              ('When a partner is better placed to help, we make an introduction with permission. We remain involved by following up with the family and helping them find their people.',
+               'If a partner can help you more, we will introduce you, but only if you say yes. We will still check in with you and help you find your people.'),
+              ('<strong>Family Matters PTIC:</strong> family education and special education resources. Our team can introduce families to Family Matters PTIC for appropriate school-related support.',
+               '<strong>Family Matters PTIC:</strong> classes and special education help for families. We can introduce you when you need help with school.'),
+              ('<strong>Equip for Equality:</strong> disability rights resources and legal advocacy. Our team reviews legal-rights requests before discussing an introduction.',
+               '<strong>Equip for Equality:</strong> disability rights and legal help. Our team looks at each request about legal rights before we talk about an introduction.'),
+              ('<strong>Birth to Five Illinois:</strong> early childhood systems and opportunities for family voices.',
+               '<strong>Birth to Five Illinois:</strong> programs for young children, and ways for families to be heard.'),
+              ('<strong>The Arc of Illinois and national Arc resources:</strong> broader disability advocacy, learning, and community-living resources.',
+               '<strong>The Arc of Illinois and The Arc of the United States:</strong> more ways to learn, speak up, and live in the community.'),
+              ('Each partner determines the services it can provide. An introduction is a next step, not a guarantee of representation or eligibility.',
+               'Each partner decides how it can help. An introduction is a next step. It does not promise that a lawyer will take your case or that you will get services.'),
+              ('Our family-support work connects with inclusive arts, self-advocacy, and community engagement across Southern Illinois Pathways.',
+               'Our family support connects with our art, self-advocacy, and community programs at Southern Illinois Pathways.'),
+              ('Disability Pathways is the family education, navigation, advocacy, and community-engagement program within Southern Illinois Pathways.',
+               'Disability Pathways is part of Southern Illinois Pathways. We help families learn, find services, speak up, and connect with their community.'),
+              ('Connected to statewide expertise',
+               'Help from across the state'),
+            ],
+            'southernilpathways.com/public_html/disability/resources/index.html': [
+              ('Special education information, family learning, and help preparing for school conversations.',
+               'Learn about special education and get ready to talk with your school.'),
+              ('Service coordination for people with intellectual and developmental disabilities in Madison and St. Clair Counties. Maryville office: 2130 Vadalabene Dr, Ste A, Maryville, IL 62062. <a href="tel:+16182881897">(618) 288-1897</a>',
+               'Help finding and setting up services for people with intellectual and developmental disabilities in Madison and St. Clair Counties. Maryville office: 2130 Vadalabene Dr, Ste A, Maryville, IL 62062. <a href="tel:+16182881897">(618) 288-1897</a>'),
+              ('Information and resources about disability rights in school, work, and community life.',
+               'Learn about disability rights at school, at work, and in the community.'),
+              ('Learn about family engagement and early childhood systems in your community.',
+               'Learn about programs for young children near you and how families can take part.'),
+              ('Explore statewide programs, events, and advocacy resources.',
+               'Find programs, events, and ways to speak up across Illinois.'),
+              ('Support and lived-experience perspectives for people and families exploring a move from institutional settings into the community.',
+               'Help for people and families who are thinking about a move from an institution to a home in the community. Hear from people who have done it.'),
+              ('Find the state’s special education information and family guidance.',
+               'Find special education facts and family guides from the state.'),
+              ('Explore national disability advocacy and resources for people with intellectual and developmental disabilities and their families.',
+               'Find help and ways to speak up across the country for people with intellectual and developmental disabilities and their families.'),
+              ('A starting point for finding local services and community resources.',
+               'A place to start when you need local services.'),
+            ],
+            'southernilpathways.com/public_html/disability/community/index.html': [
+              ('Connection can start with a workshop, a shared activity, or a conversation with someone who understands. Let us know what kind of community you are looking for.',
+               'You can meet people at a workshop, at an activity, or by talking with someone who understands. Tell us what kind of community you want.'),
+              ('Pathways Self-Advocates brings young people together to explore their voice, rights, interests, and place in the community.',
+               'Pathways Self-Advocates brings young people together. They learn to speak up, know their rights, and find their place in the community.'),
+              ('Pathways to Expression is the inclusive studio arts program within Southern Illinois Pathways. Explore creative sessions and ways for families to participate.',
+               'Pathways to Expression is our art studio program at Southern Illinois Pathways. Everyone is welcome. See our art sessions and how families can join.'),
+              ('Family experience belongs in conversations about support and services. Ask about listening opportunities, sharing your perspective, volunteering, or hosting a workshop.',
+               'Families should have a say in support and services. Ask us how you can share your story, come to a listening session, volunteer, or host a workshop.'),
+            ],
+            'southernilpathways.com/public_html/tutoring/index.html': [
+              ('Shauna P. Gholston, M.Ed., LBA</strong>',
+               'Shauna P. Gholston, M.Ed.</strong>'),
             ],
           }
 
           if mode == "cleanup":
-              for rel in ["southernilpathways.com/public_html/disability/privacy/index.html",
-                          "southernilpathways.com/public_html/signup/embed.html",
-                          "metroeastcareers.com/public_html/script.js"]:
+              for rel in list(EDITS):
                   bak = posixpath.join(domains_dir, rel) + ".bak-claude"
                   try:
                       sftp.remove(bak)
