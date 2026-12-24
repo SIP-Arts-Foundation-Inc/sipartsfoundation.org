@@ -146,7 +146,7 @@
  {
   "d": "2027-01-13",
   "t": "Every Child Belongs: Sensory Friendly Play at Edwardsville Children's Museum",
-  "tm": "10:00 AM to 12:00 PM (second session 5:30 to 7:30 PM)",
+  "tm": "10:00 AM to 12:00 PM (second session 5:00 to 7:00 PM)",
   "p": "Edwardsville Children's Museum, 722 Holyoake Road, Edwardsville",
   "k": "partner",
   "u": "https://edwcm.org/calendar-and-events",
@@ -261,6 +261,15 @@
   "n": "Hosted by the Saint Louis Science Center."
  },
  {
+  "d": "2027-02-02",
+  "t": "Sensory Friendly Day at the St. Louis Aquarium",
+  "tm": "9:00 AM to 5:00 PM",
+  "p": "St. Louis Aquarium at Union Station, St. Louis",
+  "k": "partner",
+  "u": "https://www.stlouisaquarium.com/events-calendar/event/6491265/date/2027-02-02",
+  "n": "Hosted by the St. Louis Aquarium. Smaller crowds, softer lights and less sound. Check their page for tickets."
+ },
+ {
   "d": "2027-02-06",
   "t": "Ausome Expressions",
   "tm": "12:00 to 3:00 PM",
@@ -268,6 +277,15 @@
   "k": "sip",
   "u": "/events/?event=EV21#register",
   "n": "Session 3"
+ },
+ {
+  "d": "2027-02-06",
+  "t": "Sensory-friendly movie: Ice Age: Boiling Point",
+  "tm": "Saturday morning, showtime TBD",
+  "p": "Ronnie's Cinema, 5320 S Lindbergh Blvd, St. Louis",
+  "k": "partner",
+  "u": "https://www.marcustheatres.com/amenities/theatre-technology/reel-movies-for-real-needs",
+  "n": "Hosted by Marcus Theatres. Lower sound and gentle lighting. Movies and dates can change, so check the showtime before you go."
  },
  {
   "d": "2027-02-07",
@@ -297,6 +315,24 @@
   "n": "Session 4"
  },
  {
+  "d": "2027-02-13",
+  "t": "Sensory-friendly movie: Narnia: The Magician\u2019s Nephew",
+  "tm": "Saturday morning, showtime TBD",
+  "p": "Ronnie's Cinema, 5320 S Lindbergh Blvd, St. Louis",
+  "k": "partner",
+  "u": "https://www.marcustheatres.com/amenities/theatre-technology/reel-movies-for-real-needs",
+  "n": "Hosted by Marcus Theatres. Lower sound and gentle lighting. Movies and dates can change, so check the showtime before you go."
+ },
+ {
+  "d": "2027-02-14",
+  "t": "Sensory Friendly Science Time",
+  "tm": "11:00 AM to 1:00 PM",
+  "p": "Saint Louis Science Center, 5050 Oakland Ave, St. Louis",
+  "k": "partner",
+  "u": "https://www.slsc.org/visit/accessibility/",
+  "n": "Hosted by the Saint Louis Science Center."
+ },
+ {
   "d": "2027-02-16",
   "t": "Pathways Circle parent night at We Rock the Spectrum",
   "tm": "5:00 to 7:00 PM",
@@ -304,6 +340,15 @@
   "k": "sip",
   "u": "/events/#register",
   "n": "Third Tuesday of every month. Moms meet with Shauna, dads meet with Chris. Free for families who register through Southern Illinois Pathways. Register below."
+ },
+ {
+  "d": "2027-02-17",
+  "t": "Every Child Belongs: Sensory Friendly Play at Edwardsville Children's Museum",
+  "tm": "5:00 to 7:00 PM",
+  "p": "Edwardsville Children's Museum, 722 Holyoake Road, Edwardsville",
+  "k": "partner",
+  "u": "https://edwcm.org/calendar-and-events",
+  "n": "Hosted by Edwardsville Children's Museum. Less noise and fewer people. $5 per child. Adults do not need to register. Sign up ahead of time."
  },
  {
   "d": "2027-02-20",
@@ -324,6 +369,24 @@
   "n": "Third Saturday of every month. Free. Register on the Perfectly Imperfect page to get the Zoom link."
  },
  {
+  "d": "2027-02-20",
+  "t": "Sensory-friendly movie: CoComelon: The Movie",
+  "tm": "Saturday morning, showtime TBD",
+  "p": "Ronnie's Cinema, 5320 S Lindbergh Blvd, St. Louis",
+  "k": "partner",
+  "u": "https://www.marcustheatres.com/amenities/theatre-technology/reel-movies-for-real-needs",
+  "n": "Hosted by Marcus Theatres. Lower sound and gentle lighting. Movies and dates can change, so check the showtime before you go."
+ },
+ {
+  "d": "2027-02-21",
+  "t": "Sensory Friendly Science Time",
+  "tm": "11:00 AM to 1:00 PM",
+  "p": "Saint Louis Science Center, 5050 Oakland Ave, St. Louis",
+  "k": "partner",
+  "u": "https://www.slsc.org/visit/accessibility/",
+  "n": "Hosted by the Saint Louis Science Center."
+ },
+ {
   "d": "2027-02-27",
   "t": "Ausome Expressions",
   "tm": "12:00 to 3:00 PM",
@@ -331,6 +394,24 @@
   "k": "sip",
   "u": "/events/?event=EV21#register",
   "n": "Session 6"
+ },
+ {
+  "d": "2027-02-28",
+  "t": "Sensory Friendly Science Time",
+  "tm": "11:00 AM to 1:00 PM",
+  "p": "Saint Louis Science Center, 5050 Oakland Ave, St. Louis",
+  "k": "partner",
+  "u": "https://www.slsc.org/visit/accessibility/",
+  "n": "Hosted by the Saint Louis Science Center."
+ },
+ {
+  "d": "2027-03-02",
+  "t": "Sensory Friendly Day at the St. Louis Aquarium",
+  "tm": "9:00 AM to 5:00 PM",
+  "p": "St. Louis Aquarium at Union Station, St. Louis",
+  "k": "partner",
+  "u": "https://www.stlouisaquarium.com/events-calendar/event/6491265/date/2027-03-02",
+  "n": "Hosted by the St. Louis Aquarium. Smaller crowds, softer lights and less sound. Check their page for tickets."
  },
  {
   "d": "2027-03-06",
@@ -342,6 +423,24 @@
   "n": "Session 7"
  },
  {
+  "d": "2027-03-06",
+  "t": "Sensory-friendly movie: Gatto",
+  "tm": "Saturday morning, showtime TBD",
+  "p": "Ronnie's Cinema, 5320 S Lindbergh Blvd, St. Louis",
+  "k": "partner",
+  "u": "https://www.marcustheatres.com/amenities/theatre-technology/reel-movies-for-real-needs",
+  "n": "Hosted by Marcus Theatres. Lower sound and gentle lighting. Movies and dates can change, so check the showtime before you go."
+ },
+ {
+  "d": "2027-03-07",
+  "t": "Sensory Friendly Science Time",
+  "tm": "11:00 AM to 1:00 PM",
+  "p": "Saint Louis Science Center, 5050 Oakland Ave, St. Louis",
+  "k": "partner",
+  "u": "https://www.slsc.org/visit/accessibility/",
+  "n": "Hosted by the Saint Louis Science Center."
+ },
+ {
   "d": "2027-03-08",
   "t": "Free sign requests close",
   "tm": "",
@@ -351,6 +450,15 @@
   "n": "Last day to ask for a free sign"
  },
  {
+  "d": "2027-03-10",
+  "t": "Every Child Belongs: Sensory Friendly Play at Edwardsville Children's Museum",
+  "tm": "5:00 to 7:00 PM",
+  "p": "Edwardsville Children's Museum, 722 Holyoake Road, Edwardsville",
+  "k": "partner",
+  "u": "https://edwcm.org/calendar-and-events",
+  "n": "Hosted by Edwardsville Children's Museum. Less noise and fewer people. $5 per child. Adults do not need to register. Sign up ahead of time."
+ },
+ {
   "d": "2027-03-13",
   "t": "Ausome Expressions",
   "tm": "12:00 to 3:00 PM",
@@ -358,6 +466,15 @@
   "k": "sip",
   "u": "/events/?event=EV21#register",
   "n": "Session 8"
+ },
+ {
+  "d": "2027-03-14",
+  "t": "Sensory Friendly Science Time",
+  "tm": "11:00 AM to 1:00 PM",
+  "p": "Saint Louis Science Center, 5050 Oakland Ave, St. Louis",
+  "k": "partner",
+  "u": "https://www.slsc.org/visit/accessibility/",
+  "n": "Hosted by the Saint Louis Science Center."
  },
  {
   "d": "2027-03-16",
@@ -385,6 +502,24 @@
   "k": "sip",
   "u": "/perfectly-imperfect/",
   "n": "Third Saturday of every month. Free. Register on the Perfectly Imperfect page to get the Zoom link."
+ },
+ {
+  "d": "2027-03-20",
+  "t": "Sensory-friendly movie: Sonic the Hedgehog 4",
+  "tm": "Saturday morning, showtime TBD",
+  "p": "Ronnie's Cinema, 5320 S Lindbergh Blvd, St. Louis",
+  "k": "partner",
+  "u": "https://www.marcustheatres.com/amenities/theatre-technology/reel-movies-for-real-needs",
+  "n": "Hosted by Marcus Theatres. Lower sound and gentle lighting. Movies and dates can change, so check the showtime before you go."
+ },
+ {
+  "d": "2027-03-21",
+  "t": "Sensory Friendly Science Time",
+  "tm": "11:00 AM to 1:00 PM",
+  "p": "Saint Louis Science Center, 5050 Oakland Ave, St. Louis",
+  "k": "partner",
+  "u": "https://www.slsc.org/visit/accessibility/",
+  "n": "Hosted by the Saint Louis Science Center."
  },
  {
   "d": "2027-03-27",
