@@ -249,13 +249,11 @@
 @media (max-width:640px){.hero-art{grid-template-columns:1fr 1fr}.hero-art .art.lead{width:100%}}
 @media (prefers-reduced-motion:reduce){.hero-art .art{transition:none}}
 
-/* nine prompts */
-.um .yard{grid-template-columns:repeat(9,1fr);gap:.55rem}
-.yard p{font-size:.95rem;padding:.6rem .4rem}
-.yard li:nth-child(8) p{background:var(--navy);color:#fff}
-.yard li:nth-child(9) p{background:var(--gold);color:var(--navy)}
+/* six prompts */
+.um .yard{grid-template-columns:repeat(6,1fr);gap:.8rem}
+.yard p{font-size:1.08rem;padding:.7rem .6rem}
 @media (max-width:1240px){.um .yard{grid-template-columns:repeat(3,1fr)}.yard p{min-height:84px;font-size:1rem}}
-@media (max-width:640px){.um .yard{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.um .yard{grid-template-columns:1fr 1fr}.yard li:last-child{grid-column:auto}}
 
 </style>
 </head>
@@ -426,9 +424,6 @@
       <li><p>What I wish the world understood…</p></li>
       <li><p>Acceptance looks like…</p></li>
       <li><p>Imagine a world where everyone belongs…</p></li>
-      <li><p>I feel free to be myself when…</p></li>
-      <li><p>What would help me feel safe being myself?</p></li>
-      <li><p>How can our community reduce the pressure to mask?</p></li>
     </ul>
     <p class="um-safe">You never have to share a diagnosis, tell a personal story, or use your name.</p>
   </section>
