@@ -1,7 +1,7 @@
 ---
 title: "Every Child Belongs: Sensory Friendly Play at Edwardsville Children's Museum"
 date: 2027-01-13
-time: "10:00 AM to 12:00 PM (second session 5:30 to 7:30 PM)"
+time: "10:00 AM to 12:00 PM (second session 5:00 to 7:00 PM)"
 location: "Edwardsville Children's Museum, 722 Holyoake Road, Edwardsville"
 kind: partner
 url: "https://edwcm.org/calendar-and-events"
