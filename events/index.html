@@ -486,6 +486,10 @@
     background:var(--sc-pink);color:#fff;}
   #sipcal .sc-chip-ev.partner{background:var(--sc-gold);color:var(--sc-navy2);}
   #sipcal .sc-chip-ev.arc{background:var(--sc-teal);color:#fff;}
+  #sipcal .sc-ob{display:block;font-family:'Nunito',system-ui,sans-serif;font-size:.72rem;font-weight:700;line-height:1.22;color:var(--sc-tealdk);margin:1px 0 4px;overflow-wrap:break-word;}
+  #sipcal .sc-obs{text-align:center;max-width:46rem;margin:-.3rem auto .9rem;color:var(--sc-navy);}
+  #sipcal .sc-obs p{margin:0;font-size:1rem;font-weight:700;line-height:1.4;}
+  #sipcal .sc-obs ul{display:none;}
   #sipcal .sc-legend{margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:1rem;color:var(--sc-muted);font-size:.9rem;font-weight:800;align-items:center;}
   #sipcal .sc-legend span{display:flex;align-items:center;gap:.45rem;}
   #sipcal .sc-foot{margin-top:.5rem;color:var(--sc-muted);font-size:.9rem;font-weight:600;}
@@ -517,6 +521,10 @@
     #sipcal .sc-gh b{display:none;}
     #sipcal .sc-gh em{display:inline;}
     #sipcal .sc-gb{gap:3px;}
+    #sipcal .sc-ob{display:none;}
+    #sipcal .sc-obs{text-align:left;}
+    #sipcal .sc-obs ul{display:block;list-style:none;margin:.5rem 0 0;padding:0;font-size:.95rem;line-height:1.4;}
+    #sipcal .sc-obs li{padding:.2rem 0;}
   }
   </style>
 
@@ -549,6 +557,7 @@
         <h3 id="sc-mlabel"></h3>
         <button id="sc-next" aria-label="Next month">&#8250;</button>
       </div>
+      <div class="sc-obs" id="sc-obs"></div>
       <div class="sc-cal">
         <div class="sc-gh"><span><b>Sunday</b><em>Sun</em></span><span><b>Monday</b><em>Mon</em></span><span><b>Tuesday</b><em>Tue</em></span><span><b>Wednesday</b><em>Wed</em></span><span><b>Thursday</b><em>Thu</em></span><span><b>Friday</b><em>Fri</em></span><span><b>Saturday</b><em>Sat</em></span></div>
         <div class="sc-gb" id="sc-gb"></div>
@@ -648,7 +657,7 @@
       if(ru){
         link=e.kind==='arc'
           ? '<a class="sc-link out" href="'+esc(ru)+'" target="_blank" rel="noopener">'+(e.coalition?'External registration ↗':'Details ↗')+'</a>'
-          : '<a class="sc-link" href="'+esc(ru)+'">Register</a>';
+          : '<a class="sc-link" href="'+esc(ru)+'">'+(ru==='/unmasking/'?'Learn more':'Register')+'</a>';
       }
       html+='<div class="sc-ev '+e.kind+'">'
         +'<button class="sc-main" data-d="'+e.date+'" data-t="'+esc(e.title)+'">'
@@ -674,6 +683,8 @@
       html+='<div class="sc-cell'+(out?' out':'')+(wknd&&!out?' wk':'')+(key===todayISO?' today':'')+'">'
          +'<span class="sc-d">'+d.getDate()+'</span>';
       if(!out){
+        var ob=observance(d);
+        if(ob && !evs.some(function(e){return e.date===key&&e.title===ob;})) html+='<span class="sc-ob">'+esc(ob)+'</span>';
         evs.filter(function(e){return e.date===key;}).forEach(function(e){
           html+='<button class="sc-chip-ev '+e.kind+'" data-d="'+key+'" data-t="'+esc(e.title)+'">'+esc(e.title)+'</button>';
         });
@@ -681,6 +692,36 @@
       html+='</div>';
     }
     document.getElementById('sc-gb').innerHTML=html;
+    renderObs();
+  }
+
+  /* Disability and mental health observances. These repeat every year, so
+     there is nothing to update. Month-long ones show under the month name.
+     Single days show as a small line in the day's box. */
+  var OBS_MONTH={0:'Braille Literacy Month and Mental Wellness Month',1:'Low Vision Awareness Month',
+    2:'Developmental Disabilities Awareness Month and Brain Injury Awareness Month',
+    3:'Autism Acceptance Month and Stress Awareness Month',4:'Mental Health Awareness Month',
+    5:'PTSD Awareness Month. The last week is DeafBlind Awareness Week',
+    6:'Disability Pride Month and BIPOC Mental Health Month',
+    8:'Suicide Prevention Month and Deaf Awareness Month. Need help now? Call or text 988',
+    9:'National Disability Employment Awareness Month and ADHD Awareness Month',
+    10:'National Family Caregivers Month and National Epilepsy Awareness Month'};
+  var OBS_DAY={'01-04':'World Braille Day','03-01':'International Wheelchair Day','03-02':'World Teen Mental Health Day',
+    '03-03':'World Hearing Day','03-21':'World Down Syndrome Day','03-30':'World Bipolar Day','04-02':'World Autism Awareness Day',
+    '06-18':'Autistic Pride Day','07-26':'Americans with Disabilities Act (ADA) Anniversary','08-30':'National Grief Awareness Day',
+    '09-10':'World Suicide Prevention Day','09-23':'International Day of Sign Languages','10-06':'World Cerebral Palsy Day',
+    '10-10':'World Mental Health Day','10-15':'White Cane Day','12-03':'International Day of Persons with Disabilities'};
+  function observance(d){
+    var m=d.getMonth(), n=d.getDate(), w=d.getDay();
+    if(m===1 && new Date(d.getFullYear(),1,n+1).getMonth()===2) return 'Rare Disease Day';
+    if(m===4 && w===4 && n>=15 && n<=21) return 'Global Accessibility Awareness Day';
+    if(m===9 && w===0 && n<=7){var x=OBS_DAY[iso(d).slice(5)];return (x?x+'. ':'')+'Mental Illness Awareness Week starts';}
+    return OBS_DAY[iso(d).slice(5)]||'';
+  }
+  function renderObs(){
+    var m=cur.getMonth(), y=cur.getFullYear(), n=new Date(y,m+1,0).getDate(), days='';
+    for(var i=1;i<=n;i++){var o=observance(new Date(y,m,i)); if(o) days+='<li><b>'+MON3[m]+' '+i+'</b> '+esc(o)+'</li>';}
+    document.getElementById('sc-obs').innerHTML=(OBS_MONTH[m]?'<p>'+MON[m]+' is '+esc(OBS_MONTH[m])+'.</p>':'')+(days?'<ul>'+days+'</ul>':'');
   }
 
   function render(){
@@ -718,7 +759,7 @@
       b.onclick=function(ev){ev.preventDefault();closeEvent();window.SIPSelectEvent(regOpt.value);};
     } else if(ru){
       b.hidden=false; b.href=ru;
-      b.textContent=e.coalition?'External registration ↗':(e.kind==='arc'?'Details on The Arc ↗':'Register →');
+      b.textContent=e.coalition?'External registration ↗':(e.kind==='arc'?'Details on The Arc ↗':(ru==='/unmasking/'?'Learn more →':'Register →'));
       if(e.kind==='arc'){b.target='_blank';b.rel='noopener';}else{b.removeAttribute('target');}
     } else if(window.SIPFindRegOption && window.SIPFindRegOption(e.date,e.title)){
       var opt=window.SIPFindRegOption(e.date,e.title);
