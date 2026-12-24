@@ -47,6 +47,7 @@ collections:
           - { name: 'whocan', label: 'Who can take part, the list', widget: 'markdown' }
           - { name: 'whocan_note', label: 'Who can take part, the note underneath', widget: 'text' }
           - { name: 'donate', label: 'Donate your signs', widget: 'text' }
+          - { name: 'thanks', label: 'Thank you to our sponsors, the list', widget: 'markdown' }
           - { name: 'sponsor', label: 'Fund or sponsor this project', widget: 'text' }
           - { name: 'questions', label: 'Questions', widget: 'text' }
 

@@ -255,6 +255,13 @@
 @media (max-width:1240px){.um .yard{grid-template-columns:repeat(3,1fr)}.yard p{min-height:84px;font-size:1rem}}
 @media (max-width:640px){.um .yard{grid-template-columns:1fr 1fr}.yard li:last-child{grid-column:auto}}
 
+
+/* sponsors, shown under every tab */
+.um .um-sponsors{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(1.4rem,4vw,3.2rem);align-items:start;margin-top:1.8rem;padding:1.6rem clamp(1.1rem,3vw,2rem);background:var(--paper);border-top:6px solid var(--gold);box-shadow:var(--sh-1)}
+.um .um-sponsors h2{font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:.7rem}
+.um .um-sponsors h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.4rem;margin:0 0 .7rem}
+.um .um-sponsors .steps{margin-bottom:0;font-weight:700}
+@media (max-width:980px){.um .um-sponsors{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="um">
@@ -463,10 +470,7 @@
       <div><h2>Then we put it all in one room</h2>
         <p class="when2">April 2 and 3, 2027</p>
         <p>The exhibit opens Friday, April 2. That is World Autism Awareness Day. It is open again on Saturday, April 3. It's free, and everyone is welcome.</p>
-        <p>We'll post the location and hours on our <a href="/events">events page</a>.</p>
-        <details><summary>Help keep it free</summary><!-- cms:start um-sponsor -->
-<p>Unmasking in the MetroEast is a program of SIP Arts Foundation, a 501(c)(3) nonprofit. Sponsors pay for moving the signs and for the exhibit. That keeps it free for every family and classroom. Want to help? Email <a href="mailto:info@sipartsfoundation.org">info@sipartsfoundation.org</a>.</p>
-<!-- cms:end um-sponsor --></details></div>
+        <p>We'll post the location and hours on our <a href="/events">events page</a>.</p></div>
       <div><div class="wall">
         <img src="/splat-easel.jpg" alt="Two acrylic portraits on canvas made in a SIP Arts Foundation studio program." loading="lazy">
         <img src="/art-portrait-unite.jpg" alt="A large collage portrait titled Unite, made by a group in a SIP Arts Foundation studio program." loading="lazy">
@@ -571,6 +575,18 @@
 
       </div>
     </div>
+  </section>
+  <section class="um-sponsors" id="sponsors" aria-labelledby="sponsors-h">
+    <div><h2 id="sponsors-h">Thank you to our sponsors</h2>
+    <!-- cms:start um-thanks -->
+<p>These local Walmart and Sam's Club locations gave Spark Good Local Grants to Unmasking in the MetroEast.</p>
+<ul class="steps"><li>Sam's Club, Glen Carbon</li><li>Sam's Club Distribution Center, Edwardsville</li><li>Walmart, O'Fallon</li><li>Walmart, Waterloo</li></ul>
+<!-- cms:end um-thanks --></div>
+    <div class="um-sponsor-ask"><h3>Help keep it free</h3>
+    <!-- cms:start um-sponsor -->
+<p>Unmasking in the MetroEast is a program of SIP Arts Foundation, a 501(c)(3) nonprofit. Sponsors pay for moving the signs and for the exhibit. That keeps it free for every family and classroom. Want to help? Email <a href="mailto:info@sipartsfoundation.org">info@sipartsfoundation.org</a>.</p>
+<!-- cms:end um-sponsor -->
+    <a class="btn b-pink" href="mailto:info@sipartsfoundation.org?subject=Sponsor%20Unmasking%20in%20the%20MetroEast">Become a sponsor</a></div>
   </section>
   <div class="um-ask"><!-- cms:start um-questions -->
 <p>Email <a href="mailto:info@sipartsfoundation.org">info@sipartsfoundation.org</a> or <a href="mailto:neil@sipartsfoundation.org">neil@sipartsfoundation.org</a>. We answer every message.</p>
