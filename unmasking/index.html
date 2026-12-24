@@ -249,6 +249,14 @@
 @media (max-width:640px){.hero-art{grid-template-columns:1fr 1fr}.hero-art .art.lead{width:100%}}
 @media (prefers-reduced-motion:reduce){.hero-art .art{transition:none}}
 
+/* nine prompts */
+.um .yard{grid-template-columns:repeat(9,1fr);gap:.55rem}
+.yard p{font-size:.95rem;padding:.6rem .4rem}
+.yard li:nth-child(8) p{background:var(--navy);color:#fff}
+.yard li:nth-child(9) p{background:var(--gold);color:var(--navy)}
+@media (max-width:1240px){.um .yard{grid-template-columns:repeat(3,1fr)}.yard p{min-height:84px;font-size:1rem}}
+@media (max-width:640px){.um .yard{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body class="um">
@@ -391,7 +399,7 @@
   <section class="um-panel" id="make" role="tabpanel" aria-labelledby="t-make" tabindex="-1">
     <div class="um-3">
       <article class="st"><h3>Show up</h3><div>
-        <p>Take the first survey before you read anything. It takes about four minutes. Keep your code, then read one of these:</p>
+        <p>Take the first survey before you read anything. It takes a few minutes. Keep your code, then read one of these:</p>
         <ul>
           <li><a href="https://www.autism.org.uk/advice-and-guidance/behaviour/masking" target="_blank" rel="noopener">Masking, National Autistic Society</a></li>
           <li><a href="https://aane.org/autism-info-faqs/library/masking-a-guide/" target="_blank" rel="noopener">Masking: A Guide, AANE</a></li>
@@ -410,7 +418,7 @@
         <a class="btn" style="background-color:var(--navy)" href="/um/post">Take the second survey</a>
       </div></article>
     </div>
-    <h2 class="sm">Finish the sentence</h2>
+    <h2 class="sm">Pick a prompt</h2>
     <ul class="yard">
       <li><p>Unmasking means…</p></li>
       <li><p>Behind the mask…</p></li>
@@ -419,6 +427,8 @@
       <li><p>Acceptance looks like…</p></li>
       <li><p>Imagine a world where everyone belongs…</p></li>
       <li><p>I feel free to be myself when…</p></li>
+      <li><p>What would help me feel safe being myself?</p></li>
+      <li><p>How can our community reduce the pressure to mask?</p></li>
     </ul>
     <p class="um-safe">You never have to share a diagnosis, tell a personal story, or use your name.</p>
   </section>
