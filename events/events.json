@@ -212,8 +212,8 @@
   "tm": "12:00 to 3:00 PM",
   "p": "Art Studio, 424 Lebanon Ave, Belleville",
   "k": "sip",
-  "u": "/ambassador/",
-  "n": "Session 1 of 10"
+  "u": "/events/?event=EV21#register",
+  "n": "Session 1 of 10. Free arts residency for youth and young adults. Earn about 30 documented service hours. Register by January 15."
  },
  {
   "d": "2027-01-23",
@@ -248,7 +248,7 @@
   "tm": "12:00 to 3:00 PM",
   "p": "424 Lebanon Ave, Belleville",
   "k": "sip",
-  "u": "/ambassador/",
+  "u": "/events/?event=EV21#register",
   "n": "Session 2"
  },
  {
@@ -266,7 +266,7 @@
   "tm": "12:00 to 3:00 PM",
   "p": "424 Lebanon Ave, Belleville",
   "k": "sip",
-  "u": "/ambassador/",
+  "u": "/events/?event=EV21#register",
   "n": "Session 3"
  },
  {
@@ -275,7 +275,7 @@
   "tm": "12:00 to 3:00 PM",
   "p": "424 Lebanon Ave, Belleville",
   "k": "sip",
-  "u": "/ambassador/",
+  "u": "/events/?event=EV21#register",
   "n": "Session 4"
  },
  {
@@ -293,7 +293,7 @@
   "tm": "12:00 to 3:00 PM",
   "p": "424 Lebanon Ave, Belleville",
   "k": "sip",
-  "u": "/ambassador/",
+  "u": "/events/?event=EV21#register",
   "n": "Session 5"
  },
  {
@@ -311,7 +311,7 @@
   "tm": "12:00 to 3:00 PM",
   "p": "424 Lebanon Ave, Belleville",
   "k": "sip",
-  "u": "/ambassador/",
+  "u": "/events/?event=EV21#register",
   "n": "Session 6"
  },
  {
@@ -320,7 +320,7 @@
   "tm": "12:00 to 3:00 PM",
   "p": "424 Lebanon Ave, Belleville",
   "k": "sip",
-  "u": "/ambassador/",
+  "u": "/events/?event=EV21#register",
   "n": "Session 7"
  },
  {
@@ -338,7 +338,7 @@
   "tm": "12:00 to 3:00 PM",
   "p": "424 Lebanon Ave, Belleville",
   "k": "sip",
-  "u": "/ambassador/",
+  "u": "/events/?event=EV21#register",
   "n": "Session 8"
  },
  {
@@ -374,7 +374,7 @@
   "tm": "12:00 to 3:00 PM",
   "p": "424 Lebanon Ave, Belleville",
   "k": "sip",
-  "u": "/ambassador/",
+  "u": "/events/?event=EV21#register",
   "n": "Session 9"
  },
  {
@@ -383,7 +383,7 @@
   "tm": "12:00 to 3:00 PM",
   "p": "424 Lebanon Ave, Belleville",
   "k": "sip",
-  "u": "/ambassador/",
+  "u": "/events/?event=EV21#register",
   "n": "Session 10, the last one"
  },
  {
