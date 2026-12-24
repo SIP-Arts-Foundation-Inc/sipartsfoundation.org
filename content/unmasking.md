@@ -30,6 +30,13 @@ whocan_note: You do not need art experience. It is all free. If you need an
   accommodation or an adapted tool, just ask.
 donate: You can bring your signs to us. If you have more than you can carry,
   we will come get them.
+thanks: |
+  These local Walmart and Sam's Club locations gave Spark Good Local Grants to Unmasking in the MetroEast.
+
+  - Sam's Club, Glen Carbon
+  - Sam's Club Distribution Center, Edwardsville
+  - Walmart, O'Fallon
+  - Walmart, Waterloo
 sponsor: Unmasking in the MetroEast is a program of SIP Arts Foundation, a
   501(c)(3) nonprofit. Sponsors pay for moving the signs and for the exhibit.
   That keeps it free for every family and classroom. Want to help? Email

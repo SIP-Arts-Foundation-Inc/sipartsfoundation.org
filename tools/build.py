@@ -42,6 +42,8 @@ PAGES = {
             {'marker': 'um-whocan-note', 'field': 'whocan_note',
              'p_attrs': ' class="note"'},
             {'marker': 'um-donate', 'field': 'donate'},
+            {'marker': 'um-thanks', 'field': 'thanks',
+             'wrap': {'tag': 'ul', 'class': 'steps'}},
             {'marker': 'um-sponsor', 'field': 'sponsor'},
             {'marker': 'um-questions', 'field': 'questions'},
         ],
