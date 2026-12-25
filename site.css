@@ -1473,3 +1473,9 @@ ul.tick li::before{ content:""; position:absolute; left:0; top:.52em; width:.62r
   .bname{font-size:.95rem}
   .btitle{font-size:.76rem}
 }
+
+/* Keep the main menu on one line on smaller laptops */
+@media (min-width:1041px) and (max-width:1240px){
+  .menu>li>a{white-space:nowrap;padding:.5rem .36rem;font-size:.72rem;letter-spacing:.02em}
+  .nav-donate .btn{white-space:nowrap;padding:.5rem .9rem}
+}
