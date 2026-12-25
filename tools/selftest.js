@@ -19,7 +19,7 @@ const SITE = 'https://sipartsfoundation.org';
 const WORKER = 'https://sip-decap-oauth.shauna-276.workers.dev';
 
 const PAGES = {
-  '/unmasking/': 13,
+  '/unmasking/': 11,
   '/studio.html': 1,
   '/selfadvocacy/': 0,
   '/perfectly-imperfect/': 3,
