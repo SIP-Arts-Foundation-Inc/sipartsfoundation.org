@@ -51,8 +51,8 @@ a{color:var(--teal-dk)}
 (function(){
   var SERIES={
     'pi':{title:'Perfectly Imperfect Arts',h:15,m:0,day:function(y,mo){return nth(y,mo,6,3);},more:'Your Zoom link is in your sign-up email. It is the same link every month.'},
-    'psa-sunday':{title:'PSA Volunteer Club meetup',h:16,m:0,day:function(y,mo){return nth(y,mo,0,1);},more:'This meetup is for adults 18 and older. Check <a href="https://www.meetup.com/psa-volunteer-advocates/">our Meetup page</a> for the link to join.'},
-    'psa-15':{title:'PSA Volunteer Club meetup',h:18,m:0,day:function(){return 15;},more:'This meetup is for adults 18 and older. Check <a href="https://www.meetup.com/psa-volunteer-advocates/">our Meetup page</a> for the link to join.'}
+    'psa-sunday':{title:'PSA Volunteer Club meetup',h:16,m:0,day:function(y,mo){return nth(y,mo,0,1);},more:'This meetup is for adults 18 and older. Your Zoom link is in your sign-up email. Not signed up yet? <a href="/selfadvocacy/meetups">Sign up to get the link</a>.'},
+    'psa-15':{title:'PSA Volunteer Club meetup',h:18,m:0,day:function(){return 15;},more:'This meetup is for adults 18 and older. Your Zoom link is in your sign-up email. Not signed up yet? <a href="/selfadvocacy/meetups">Sign up to get the link</a>.'}
   };
   function nth(y,mo,dow,n){var f=new Date(Date.UTC(y,mo,1)).getUTCDay();return 1+((dow-f+7)%7)+7*(n-1);}
   function part(d,tz,o){o.timeZone=tz;return new Intl.DateTimeFormat('en-US',o).format(d);}
