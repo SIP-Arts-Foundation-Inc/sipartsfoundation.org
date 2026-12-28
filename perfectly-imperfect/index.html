@@ -462,6 +462,11 @@ function piLocal(iso) {
       return r.json().catch(function () { return { ok: false, error: 'network' }; });
     }).then(function (res) {
       if (res && res.ok) {
+        // false: our email service refused twice. null: no answer yet. Older replies leave this out.
+        if (res.emailed === false || res.emailed === null) {
+          document.getElementById('doneNote').textContent =
+            'We could not confirm that our email went out. Please write to info@sipartsfoundation.org and we will send you the Zoom link.';
+        }
         document.getElementById('formCard').hidden = true;
         document.getElementById('done').hidden = false;
         document.getElementById('done').scrollIntoView({ block: 'nearest' });
