@@ -93,10 +93,10 @@
   "d": "2027-01-03",
   "t": "PSA Volunteer Club online meetup",
   "tm": "4:00 to 5:00 PM Central",
-  "p": "Online (Meetup)",
+  "p": "Zoom",
   "k": "sip",
-  "u": "https://www.meetup.com/psa-volunteer-advocates/",
-  "n": "Recorded online meetup for adults 18 and up to go over the monthly topic and earn volunteer hours. Join on Meetup."
+  "u": "/selfadvocacy/meetups",
+  "n": "Recorded online meetup for adults 18 and up to go over the monthly topic and earn volunteer hours. Sign up on the PSA Volunteer Club page to get the Zoom link."
  },
  {
   "d": "2027-01-03",
@@ -117,6 +117,15 @@
   "n": "Hosted by the PSOP AmeriCorps Seniors Program. Drop off new or gently used hats, gloves, scarves, coats and shoes."
  },
  {
+  "d": "2027-01-05",
+  "t": "Sensory Friendly Day at the St. Louis Aquarium",
+  "tm": "9:00 AM to 5:00 PM",
+  "p": "St. Louis Aquarium at Union Station, St. Louis",
+  "k": "partner",
+  "u": "https://www.stlouisaquarium.com/events-calendar/event/6491265/date/2027-01-05",
+  "n": "Hosted by the St. Louis Aquarium. Smaller crowds, softer lights and less sound. Check their page for tickets."
+ },
+ {
   "d": "2027-01-09",
   "t": "Morning at the City Museum (Easterseals Midwest)",
   "tm": "8:30 to 10:30 AM",
@@ -124,6 +133,15 @@
   "k": "partner",
   "u": "https://midwest.easterseals.com/take-action/attend-an-event/morning-city-museum",
   "n": "Hosted by Easterseals Midwest."
+ },
+ {
+  "d": "2027-01-09",
+  "t": "Play Date: Tear and Transform at the Contemporary Art Museum St. Louis",
+  "tm": "10:00 to 11:30 AM",
+  "p": "Contemporary Art Museum St. Louis, 3750 Washington Blvd., St. Louis",
+  "k": "partner",
+  "u": "https://camstl.org/event/play-date-tear-transform/",
+  "n": "Hosted by the Contemporary Art Museum St. Louis. Free family art making for all ages and abilities; registration encouraged."
  },
  {
   "d": "2027-01-09",
@@ -156,10 +174,10 @@
   "d": "2027-01-15",
   "t": "PSA Volunteer Club online meetup and monthly PSA due",
   "tm": "6:00 to 7:00 PM Central",
-  "p": "Online (Meetup)",
+  "p": "Zoom",
   "k": "sip",
-  "u": "https://www.meetup.com/psa-volunteer-advocates/",
-  "n": "Recorded online meetup for adults 18 and up. Club members post the monthly PSA video by the 15th to enter the monthly prize. Join on Meetup."
+  "u": "/selfadvocacy/meetups",
+  "n": "Recorded online meetup for adults 18 and up. Club members post the monthly PSA video by the 15th to enter the monthly prize. Sign up on the PSA Volunteer Club page to get the Zoom link."
  },
  {
   "d": "2027-01-16",
@@ -291,10 +309,10 @@
   "d": "2027-02-07",
   "t": "PSA Volunteer Club online meetup",
   "tm": "4:00 to 5:00 PM Central",
-  "p": "Online (Meetup)",
+  "p": "Zoom",
   "k": "sip",
-  "u": "https://www.meetup.com/psa-volunteer-advocates/",
-  "n": "Recorded online meetup for adults 18 and up to go over the monthly topic and earn volunteer hours. Join on Meetup."
+  "u": "/selfadvocacy/meetups",
+  "n": "Recorded online meetup for adults 18 and up to go over the monthly topic and earn volunteer hours. Sign up on the PSA Volunteer Club page to get the Zoom link."
  },
  {
   "d": "2027-02-07",
