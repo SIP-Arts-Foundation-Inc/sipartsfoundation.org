@@ -16,9 +16,10 @@ const SIP_NAV = `
   <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
   <ul class="nav-links" id="navLinks">
     <li class="has-dropdown">
-      <a href="/about.html" class="dropdown-toggle" data-match="about.html,impact.html,board.html">About <span class="caret">&#9662;</span></a>
+      <a href="/about.html" class="dropdown-toggle" data-match="about.html,impact.html,board.html,advocacy-record.html">About <span class="caret">&#9662;</span></a>
       <ul class="dropdown-menu">
         <li><a href="/impact.html">Our Impact</a></li>
+        <li><a href="/advocacy-record.html">Public Policy &amp; Advocacy</a></li>
         <li><a href="/about.html#who-we-serve">Who We Serve</a></li>
         <li><a href="/about.html#board">Board</a></li>
         <li><a href="/index.html#gallery">Gallery</a></li>
@@ -61,6 +62,7 @@ const SIP_FOOTER = `
     <a href="/about.html">About</a>
     <a href="/programs.html">Programs</a>
     <a href="/impact.html">Impact</a>
+    <a href="/advocacy-record.html">Policy &amp; Advocacy</a>
     <a href="/membership.html">Membership</a>
     <a href="/get-involved.html">Get Involved</a>
     <a href="/events">Events</a>
