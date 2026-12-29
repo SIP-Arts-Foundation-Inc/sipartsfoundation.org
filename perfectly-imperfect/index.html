@@ -328,7 +328,7 @@ a { color: var(--teal-dk); }
 
   <div class="done" id="done" hidden>
     <h3>You're on the list</h3>
-    <p id="doneNote">Check your email for your confirmation. It has the Zoom link for the next session, the third Saturday of the month at 3:00 PM Central.</p>
+    <p id="doneNote">Look for our email with the Zoom link. It can take a few minutes. The next session is the third Saturday of the month at 3:00 PM Central.</p>
     <p class="note">Nothing arrived? Write to <a href="mailto:info@sipartsfoundation.org">info@sipartsfoundation.org</a> and we'll sort it out.</p>
   </div>
 
@@ -410,7 +410,7 @@ function piLocal(iso) {
       'Next meeting: ' + mine + '. This is your time. Sign up below and we will email you the Zoom link.';
     document.getElementById('whenTimes').textContent = 'Each meeting lasts about an hour.';
     document.getElementById('doneNote').textContent =
-      'Check your email. We sent you the Zoom link. The next meeting is ' + mine + '. This is your time.';
+      'Look for our email with the Zoom link. It can take a few minutes. The next meeting is ' + mine + '. This is your time.';
   } catch (e) { /* leave the written copy in place */ }
 })();
 
@@ -462,10 +462,10 @@ function piLocal(iso) {
       return r.json().catch(function () { return { ok: false, error: 'network' }; });
     }).then(function (res) {
       if (res && res.ok) {
-        // false: our email service refused twice. null: no answer yet. Older replies leave this out.
-        if (res.emailed === false || res.emailed === null) {
+        // Only true means our email service accepted the email. Anything else is not confirmed.
+        if (res.emailed !== true) {
           document.getElementById('doneNote').textContent =
-            'We could not confirm that our email went out. Please write to info@sipartsfoundation.org and we will send you the Zoom link.';
+            'We could not confirm that our email went out. Please write to info@sipartsfoundation.org to ask for the Zoom link.';
         }
         document.getElementById('formCard').hidden = true;
         document.getElementById('done').hidden = false;
