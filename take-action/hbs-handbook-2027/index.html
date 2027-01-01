@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Comment on the Home-Based Services handbook | Southern Illinois Pathways</title>
+<style>
+:root{color-scheme:light;font:100%/1.55 Nunito,system-ui,sans-serif;color:#16233f;background:#f7f5f1}
+*{box-sizing:border-box}body{margin:0}header{background:#16233f;color:white;border-bottom:5px solid #e3a72b}header>div,main{max-width:45rem;margin:auto;padding:1.5rem}header p{color:#ffce65;margin:0;font-weight:750}
+h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.14;letter-spacing:-.025em;margin:.55rem 0}h2{font-size:1.45rem;line-height:1.25;margin:.25rem 0 1rem}
+main{padding-bottom:3rem}main>p:first-child{margin-top:0}.card{background:white;padding:clamp(1rem,4vw,1.7rem);border:1px solid #d9d4c8;border-radius:14px;margin:1.25rem 0}
+label{display:block;font-weight:750;margin-top:1rem}input,textarea{display:block;width:100%;font:inherit;color:inherit;padding:.7rem;border:1px solid #64718a;border-radius:7px;margin:.35rem 0}textarea{min-height:10rem;resize:vertical}button{font:inherit;font-weight:750;cursor:pointer;border-radius:1.4rem;padding:.65rem 1.2rem;border:2px solid #16233f;background:#16233f;color:white}
+button.secondary{background:white;color:#16233f}a{color:#204879;text-underline-offset:.15em;overflow-wrap:anywhere}.buttons{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:1rem}:focus-visible{outline:3px solid #ac6500;outline-offset:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}details{margin-top:1rem}summary{cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<header><div><p>Southern Illinois Pathways · Take Action</p><h1>What should Illinois explain better about home-based disability services?</h1></div></header>
+<main>
+<p>The Illinois Division of Developmental Disabilities invited people who receive services, families and advocates to help revise its Home-Based Services Consumer Handbook. Think about a time you needed help. What would you want to find on the page?</p>
+<p>The Division asks for feedback by <strong>January 15, 2027</strong> for this review and welcomes later feedback. It gives no cutoff time or time zone. <a href="https://dhs.illinois.gov/oneweb/page.aspx?item=181512">Read the Division’s notice</a>.</p>
+<p id="date-note" hidden>The encouraged feedback date has passed. Check the Division’s notice for the current status before sending.</p>
+<section class="card" aria-labelledby="write"><h2 id="write">Write your comment</h2>
+<p>Use the example below or replace it with your own idea. Share only what you want the Division to read.</p>
+<label for="signature">What name would you like to sign with?</label><input id="signature" autocomplete="name" maxlength="150" required>
+<label for="message">Your comment</label><textarea id="message" required>Please add a page I can print and keep by the phone. If a support worker leaves or a service is delayed, I’d like to know who to call first, what to ask and who can help if I don’t hear back.</textarea>
+<p>Your name and edits stay on this device until you choose to copy them or open your email. Review your draft and press Send in your own email app.</p>
+<div class="buttons" id="actions" hidden><button id="compose" type="button">Open in my email</button><button id="copy" class="secondary" type="button">Copy my signed comment</button></div>
+<noscript><p>Copy your comment into an email and sign it with your name. Use the address and subject below.</p></noscript>
+<p id="status" role="status"></p><pre id="fallback" tabindex="0" hidden></pre>
+<details id="route"><summary>Email address and subject</summary><p>To <strong id="recipient">DHS.DDDComments@illinois.gov</strong><br>Subject <strong id="subject">Feedback on the Home-Based Services Consumer Handbook</strong></p></details>
+</section>
+<p>Know someone who uses home-based services? Forward the newsletter or share this page’s web address. Each person can write and sign their own comment.</p>
+
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const nameField = byId('signature');
+const commentField = byId('message');
+const recipient = byId('recipient').textContent;
+const subject = byId('subject').textContent;
+const statusLine = byId('status');
+const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+byId('date-note').hidden = today <= '2027-01-15';
+byId('actions').hidden = false;
+function signedComment() {
+  for (const field of [nameField, commentField]) {
+    field.setCustomValidity(field.value.trim() ? '' : (field === nameField ? 'Enter the name you want to sign with.' : 'Write a comment before continuing.'));
+    if (!field.reportValidity()) return '';
+  }
+  return ['Dear Division of Developmental Disabilities,', commentField.value.trim(), 'Thank you,\n' + nameField.value.trim()].join('\n\n');
+}
+function showManual(text) {
+  byId('fallback').textContent = text;
+  byId('fallback').hidden = false;
+  byId('route').open = true;
+}
+byId('compose').addEventListener('click', () => {
+  const text = signedComment();
+  if (!text) return;
+  byId('route').open = true;
+  statusLine.textContent = 'If your email app doesn’t open, use “Copy my signed comment” and the address and subject below.';
+  location.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text.replace(/\r?\n/g,'\r\n'));
+});
+byId('copy').addEventListener('click', async () => {
+  const text = signedComment();
+  if (!text) return;
+  byId('route').open = true;
+  try {
+    await navigator.clipboard.writeText(text);
+    statusLine.textContent = 'Copied. Paste your signed comment into an email using the address and subject below.';
+  } catch {
+    showManual(text);
+    statusLine.textContent = 'Select and copy your signed comment below.';
+    byId('fallback').focus();
+  }
+});
+</script>
+</body>
+</html>
