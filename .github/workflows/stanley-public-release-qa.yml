@@ -43,7 +43,19 @@ jobs:
               }
               assert.ok(live,'Approved new page not available yet');
               assert.equal(new URL(page.url()).hostname,'www.sipartsfoundation.org');
-              assert.equal(sha(await live.body()),'61c89629f7b5a2241bd2f8a1ba3716442c21838d','Live HTML differs from reviewed bytes');
+              const liveBytes=await live.body();
+              const reviewedUrl='https://raw.githubusercontent.com/SIP-Arts-Foundation-Inc/sipartsfoundation.org/fe7d4e8fd1a1d78f10a04d6134e81dfdcf1d888c/stanley/index.html';
+              const reviewedResponse=await context.request.get(reviewedUrl);
+              assert.ok(reviewedResponse.ok(),'Could not retrieve exact approved public source');
+              const approvedBytes=await reviewedResponse.body();
+              assert.equal(sha(approvedBytes),'61c89629f7b5a2241bd2f8a1ba3716442c21838d','Approved source digest mismatch');
+              const sourceMatch=sha(liveBytes)===sha(approvedBytes);
+              console.log('LIVE_HTML_HASH '+sha(liveBytes)+' EXACT_SOURCE_MATCH '+sourceMatch);
+              if(!sourceMatch) {
+                fs.writeFileSync('approved-public.html',approvedBytes);fs.writeFileSync('served-public.html',liveBytes);
+                const diff=require('node:child_process').spawnSync('diff',['-u','-w','approved-public.html','served-public.html'],{encoding:'utf8',maxBuffer:400000});
+                console.log('PUBLIC_HTML_DIFF_START\\n'+(diff.stdout||'').slice(0,13000)+'\\nPUBLIC_HTML_DIFF_END');
+              }
               const portrait=page.getByRole('img',{name:'AI-generated professional portrait representing Stanley Knowles'});
               assert.equal(await portrait.count(),1);
               await portrait.waitFor({state:'visible'});
@@ -81,8 +93,9 @@ jobs:
               await page.getByRole('heading',{name:'Stanley Knowles | Media & Booking Inquiry',exact:true}).waitFor({state:'visible'});
               assert.equal(new URL(page.url()).hostname,'docs.google.com');
               assert.ok(await page.getByRole('button',{name:'Submit',exact:true}).isVisible());
-              console.log('LIVE_STANLEY_PAGE_PASS: exact approved blobs, image, valid links, keyboard skip link, 320/390/640/768/1280 CSS widths, public form reached (no additional submission).');
-              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'Stanley public page passed exact-file verification, portrait, role and portrait disclosure, responsive widths, keyboard skip link, privacy and home transport, correct distinct mailto addresses, and form navigation. No form submitted.\n');
+              console.log('LIVE_STANLEY_FUNCTIONAL_PASS: portrait, valid links, keyboard skip link, 320/390/640/768/1280 CSS widths, public form reached (no additional submission). HTML match separately recorded: '+sourceMatch);
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'Stanley public page passed functional checks; approved source and served HTML comparison in job log; portrait hash, role and portrait disclosure, responsive widths, keyboard skip link, privacy and home transport, correct distinct mailto addresses, and form navigation. No form submitted.\n');
+              if(!sourceMatch) throw new Error('Live HTML source mismatch — diagnostic output above; functional checks passed but final version verification remains pending.');
             } finally {await browser.close();}
           })().catch(e=>{console.error('PUBLIC_QA_FAILED: '+e.message);process.exitCode=1});
           JS
