@@ -1,0 +1,76 @@
+name: Stanley anonymous booking form launch QA
+# One-time synthetic smoke test on an isolated branch. No deploy, signed-in
+# sessions, external messages, artifacts, caching, or repository credentials.
+on:
+  push:
+    branches: ['qa/stanley-anonymous-form-20270101']
+    paths: ['.github/workflows/stanley-anonymous-form-qa.yml']
+permissions: {}
+concurrency:
+  group: stanley-anonymous-form-qa-20270101
+  cancel-in-progress: false
+jobs:
+  anonymous-booking-test:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Install existing website's browser test dependency
+        run: |
+          mkdir -p "$RUNNER_TEMP/stanley-anon-qa"
+          cd "$RUNNER_TEMP/stanley-anon-qa"
+          npm install --no-save --ignore-scripts playwright
+          npx playwright install chromium
+      - name: Verify public form from an empty, signed-out browser and submit one labeled synthetic response
+        run: |
+          cd "$RUNNER_TEMP/stanley-anon-qa"
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const marker = 'STANLEY-ANON-QA-20270101-01';
+          const url = 'https://docs.google.com/forms/d/e/1FAIpQLSdUGRUuTRy1QwuuxBvJYcdUWYEZYhuaNNLnsMNLHebObREvrQ/viewform';
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            try {
+              const context = await browser.newContext({locale:'en-US'});
+              assert.equal((await context.cookies()).length,0,'Anonymous context must begin with no cookies');
+              const page = await context.newPage();
+              page.setDefaultTimeout(18000);
+              const response = await page.goto(url,{waitUntil:'domcontentloaded',timeout:35000});
+              assert.ok(response && response.ok(),'Public form did not return a successful response');
+              assert.equal(new URL(page.url()).hostname,'docs.google.com','Unexpected sign-in or redirect');
+              await page.getByRole('heading',{name:'Stanley Knowles | Media & Booking Inquiry',exact:true}).waitFor({state:'visible'});
+              const blocked = /you need permission|you must sign in|sign in to continue|request access|verify you are human|not a robot/i;
+              assert.ok(!blocked.test(await page.locator('body').innerText()),'Access or verification restriction; stop');
+              const email = page.getByRole('textbox',{name:'Your email',exact:true});
+              if (await email.count()===1) await email.fill('stanley-anon-qa-20270101@example.com');
+              else {
+                const manualEmail = page.locator('input[type=email]:visible');
+                assert.equal(await manualEmail.count(),1,'Expected a single manually entered email field');
+                await manualEmail.fill('stanley-anon-qa-20270101@example.com');
+              }
+              async function fillQuestion(question,value) {
+                const group = page.getByRole('listitem').filter({has:page.getByRole('heading',{name:question})});
+                assert.equal(await group.count(),1,'Question container mismatch: '+question);
+                const field=group.getByRole('textbox');
+                assert.equal(await field.count(),1,'Question field mismatch: '+question);
+                await field.fill(value);
+              }
+              await fillQuestion(/^Your name\b/,marker+' — TEST ONLY');
+              await fillQuestion(/^Organization, media outlet or event\b/,'Synthetic integration test — no organization');
+              await page.getByRole('radio',{name:'Other foundation inquiry',exact:true}).click();
+              await fillQuestion(/^Tell us about your opportunity\b/,marker+' — synthetic QA only; no booking, no outreach, no response needed.');
+              await page.getByRole('checkbox',{name:'I agree to be contacted about this inquiry. I understand submitting this form does not confirm a booking.',exact:true}).check();
+              assert.ok(!blocked.test(await page.locator('body').innerText()),'Access or verification restriction; stop');
+              const submit=page.getByRole('button',{name:'Submit',exact:true});
+              assert.equal(await submit.count(),1,'Submit button mismatch');
+              console.log('ANONYMOUS_CONTEXT_CONFIRMED; SYNTHETIC_MARKER='+marker+'; SUBMITTING_ONCE');
+              await submit.click();
+              await page.getByText('Thank you. We received your inquiry. Submitting an inquiry does not confirm a booking. Every confirmed booking requires Shauna Gholston’s approval.',{exact:true}).waitFor({state:'visible',timeout:35000});
+              assert.equal(new URL(page.url()).hostname,'docs.google.com');
+              console.log('ANONYMOUS_FORM_SUBMISSION_SUCCESS '+marker);
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'Anonymous booking form test PASSED: fresh cookie-free browser, form rendered without login, single synthetic submission, exact no-booking confirmation displayed. Marker: '+marker+'\n');
+            } finally { await browser.close(); }
+          })().catch(err=>{ console.error('QA FAILED; do not retry a possibly submitted entry: '+err.message);process.exitCode=1; });
+          JS
