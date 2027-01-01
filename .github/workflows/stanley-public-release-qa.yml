@@ -1,0 +1,88 @@
+name: Stanley public website post-deployment QA
+# One-time read-only verification. No repeated form submission or deployment.
+on:
+  push:
+    branches: ['qa/stanley-anonymous-form-20270101']
+    paths: ['.github/workflows/stanley-public-release-qa.yml']
+permissions: {}
+jobs:
+  verify-live-site:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Install browser test dependency
+        run: |
+          mkdir -p "$RUNNER_TEMP/stanley-live-qa"
+          cd "$RUNNER_TEMP/stanley-live-qa"
+          npm install --no-save --ignore-scripts playwright
+          npx playwright install chromium
+      - name: Verify live page, exact approved files, accessibility basics, transport and links
+        run: |
+          cd "$RUNNER_TEMP/stanley-live-qa"
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          const crypto = require('node:crypto');
+          const fs = require('node:fs');
+          const url = 'https://www.sipartsfoundation.org/stanley/';
+          const form = 'https://docs.google.com/forms/d/e/1FAIpQLSdUGRUuTRy1QwuuxBvJYcdUWYEZYhuaNNLnsMNLHebObREvrQ/viewform';
+          const sha = bytes => crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            try {
+              const context = await browser.newContext({locale:'en-US',viewport:{width:1280,height:900}});
+              const page=await context.newPage();
+              page.setDefaultTimeout(15000);
+              let live;
+              for(let attempt=1;attempt<=12;attempt++) {
+                const r=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
+                if(r && r.ok() && await page.getByRole('heading',{name:'Stanley Knowles',exact:true}).count()===1) { live=r; break; }
+                assert.ok(r && [200,404].includes(r.status()),'Unexpected server response; stop rather than retry');
+                if(attempt<12) await new Promise(resolve=>setTimeout(resolve,15000));
+              }
+              assert.ok(live,'Approved new page not available yet');
+              assert.equal(new URL(page.url()).hostname,'www.sipartsfoundation.org');
+              assert.equal(sha(await live.body()),'61c89629f7b5a2241bd2f8a1ba3716442c21838d','Live HTML differs from reviewed bytes');
+              const portrait=page.getByRole('img',{name:'AI-generated professional portrait representing Stanley Knowles'});
+              assert.equal(await portrait.count(),1);
+              await portrait.waitFor({state:'visible'});
+              const imgUrl=new URL(await portrait.getAttribute('src'),url).toString();
+              const img=await context.request.get(imgUrl);
+              assert.ok(img.ok(),'Portrait request failed');
+              assert.equal(sha(await img.body()),'a84bedcaf95b5dfd56689590e05bef30819c14dd','Live portrait differs from approved');
+              const formLinks=page.getByRole('link',{name:/^(Submit an inquiry|Open inquiry form)$/});
+              assert.equal(await formLinks.count(),2);
+              for(const link of await formLinks.all()) assert.equal(await link.getAttribute('href'),form);
+              const mail=await page.locator('a[href^="mailto:"]').evaluateAll(links=>links.map(l=>l.getAttribute('href')));
+              assert.ok(mail.some(x=>x.startsWith('mailto:stanley@sipartsfoundation.org')));
+              assert.ok(mail.includes('mailto:stanley@sipmediaandco.com'));
+              assert.ok(mail.includes('mailto:info@sipartsfoundation.org'));
+              const privacy='https://www.sipartsfoundation.org/privacy.html', home='https://www.sipartsfoundation.org/';
+              assert.ok(await page.locator('a[href="'+privacy+'"]').count());
+              assert.ok(await page.locator('a[href="'+home+'"]').count());
+              for(const target of [privacy,home]) {
+                const r=await context.request.get(target);
+                assert.ok(r.ok(),'Public link unavailable: '+target);
+              }
+              await page.keyboard.press('Tab');
+              assert.equal(await page.evaluate(()=>document.activeElement.textContent.trim()),'Skip to main content','Initial keyboard focus');
+              console.log('KEYBOARD_SKIP_LINK_PASS');
+              for(const width of [320,390,640,768,1280]) {
+                await page.setViewportSize({width,height:900});
+                await page.waitForFunction(()=>document.querySelector('.portrait img').complete && document.querySelector('.portrait img').naturalWidth>0);
+                assert.ok(await page.getByText('Illustrative AI portrait',{exact:true}).isVisible(),'Portrait disclosure missing at '+width);
+                assert.ok(await page.getByText('AI publicity & booking representative',{exact:true}).isVisible(),'AI role missing at '+width);
+                const metrics=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,bodyWidth:document.documentElement.scrollWidth}));
+                assert.ok(metrics.bodyWidth<=width+1,'Horizontal overflow at '+width+': '+metrics.bodyWidth);
+                console.log('RESPONSIVE_PASS '+width+' CSS px');
+              }
+              await page.getByRole('link',{name:'Submit an inquiry',exact:true}).click();
+              await page.getByRole('heading',{name:'Stanley Knowles | Media & Booking Inquiry',exact:true}).waitFor({state:'visible'});
+              assert.equal(new URL(page.url()).hostname,'docs.google.com');
+              assert.ok(await page.getByRole('button',{name:'Submit',exact:true}).isVisible());
+              console.log('LIVE_STANLEY_PAGE_PASS: exact approved blobs, image, valid links, keyboard skip link, 320/390/640/768/1280 CSS widths, public form reached (no additional submission).');
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'Stanley public page passed exact-file verification, portrait, role and portrait disclosure, responsive widths, keyboard skip link, privacy and home transport, correct distinct mailto addresses, and form navigation. No form submitted.\n');
+            } finally {await browser.close();}
+          })().catch(e=>{console.error('PUBLIC_QA_FAILED: '+e.message);process.exitCode=1});
+          JS
