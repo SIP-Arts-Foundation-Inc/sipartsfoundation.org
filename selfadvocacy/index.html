@@ -100,6 +100,7 @@ a{color:var(--red-text)}
 .panels{position:relative;z-index:7;flex:1;padding:var(--s5)}
 @media(min-width:720px){.panels{padding:var(--s7) var(--s6)}}
 .panel[hidden]{display:none}
+#ch-accept[hidden],#ch-submit[hidden],#bc-topics[hidden],#bc-retry[hidden]{display:none}
 .eyebrow{display:inline-block;background:var(--red);color:#fff;font-family:var(--font-mono);font-size:11.5px;
   font-weight:700;text-transform:uppercase;letter-spacing:.14em;padding:5px 10px;border-radius:var(--r-sm)}
 h1,h2,h3{font-family:var(--font-display);text-transform:uppercase;font-weight:400;letter-spacing:-.01em;margin:0}
@@ -488,7 +489,7 @@ h3{font-size:18px;line-height:1.2}
     <div class="monitor">
       <div class="monitor__hd"><span>Adult volunteer advocates · 18+</span></div>
       <p>Start with the adult welcome kit, then join our online volunteer meetups. Complete the onboarding checklist and follow the content rules.</p>
-      <div class="btnrow"><a class="btn" href="https://docs.google.com/document/d/1Nz5USfGvQOmQZjqIJeNecjqnhRMR2uvQTcnW9Oqgn7w/edit" target="_blank" rel="noopener noreferrer">Adult welcome kit</a><a class="btn" href="https://www.meetup.com/psa-volunteer-advocates/" target="_blank" rel="noopener noreferrer">Meetup group</a></div>
+      <div class="btnrow"><a class="btn" href="https://docs.google.com/document/d/1Nz5USfGvQOmQZjqIJeNecjqnhRMR2uvQTcnW9Oqgn7w/edit" target="_blank" rel="noopener noreferrer">Adult welcome kit</a><a class="btn" href="/selfadvocacy/meetups">Sign up for online meetups</a></div>
     </div>
     <div class="monitor">
       <div class="monitor__hd"><span>Youth advocates · 13–17</span></div>
@@ -736,6 +737,17 @@ h3{font-size:18px;line-height:1.2}
     fetch(api+'broadcast',{headers:{Accept:'application/json'},cache:'no-store'})
       .then(function(r){if(!r.ok)throw new Error('Broadcast unavailable'); return r.json();})
       .then(function(d){
+        // Orientation or launch-pending month (TF-9): show the message, hide the two challenge forms. Hours stay open.
+        var held=!!d&&(d.mode==='orientation'||d.mode==='launch-pending')&&!!d.message;
+        chForms.forEach(function(f){f.hidden=held;});
+        if(held){
+          bc=null;
+          document.getElementById('bc-label').textContent=d.mode==='orientation'?'January orientation':'Getting ready to launch';
+          document.getElementById('bc-deadline').textContent='';
+          bcTopics.hidden=true;
+          bcState.textContent=d.message;
+          return;
+        }
         if(!d||d.error||!d.broadcast_no||!d.c1_title||!d.c2_title)throw new Error('No broadcast available');
         bc=d;
         document.getElementById('bc-label').textContent='Broadcast '+d.broadcast_no+' · '+d.month_label;
